@@ -1,0 +1,541 @@
+#!/usr/bin/env python3
+# -*- coding: utf-8 -*-
+"""Static builder for the Jafar Bdran news network.
+
+One generator, one site.json per language site. Reads Markdown + front matter
+from content/ and writes a static site to _site/. Standard library only.
+"""
+import os, re, json, html, shutil, datetime
+from urllib.parse import quote
+
+ROOT = os.path.dirname(os.path.abspath(__file__))
+CONTENT = os.path.join(ROOT, "content")
+OUT = os.path.join(ROOT, "_site")
+CFG = json.load(open(os.path.join(ROOT, "site.json"), encoding="utf-8"))
+
+BASE = os.environ.get("SITE_BASE", "").rstrip("/")
+NOINDEX = os.environ.get("SITE_NOINDEX", "") not in ("", "0", "false")
+ENABLED_LANGS = [x.strip() for x in os.environ.get("SITE_LANGS", CFG["lang"]).split(",") if x.strip()]
+
+LANG = CFG["lang"]
+DIR = CFG["dir"]
+T = CFG["t"]
+SITE = CFG
+ORIGIN = CFG["origin"]
+NAV = CFG["nav"]
+SECTIONS = {k: tuple(v) for k, v in CFG["sections"].items()}
+MONTHS = CFG["months"]
+
+LANGS = [
+    ("ar", "AR", "https://news.jafarbdran.com"),
+    ("en", "EN", "https://en-news.jafarbdran.com"),
+    ("es", "ES", "https://es-news.jafarbdran.com"),
+    ("de", "DE", "https://de-news.jafarbdran.com"),
+    ("fr", "FR", "https://fr-news.jafarbdran.com"),
+    ("ru", "RU", "https://ru-news.jafarbdran.com"),
+    ("pt", "PT", "https://pt-news.jafarbdran.com"),
+]
+
+
+def section_url(cat):
+    s = SECTIONS.get(cat)
+    return "/sections/%s.html" % (s[0] if s else "misc")
+
+
+def esc(t):
+    return html.escape(t or "", quote=True)
+
+
+def strip_md(t):
+    return re.sub(r"<[^>]+>", "", t or "")
+
+
+def parse_front_matter(text):
+    if not text.startswith("---"):
+        return {}, text
+    end = text.find("\n---", 3)
+    raw, body = text[3:end], text[end + 4:]
+    data = {}
+    for line in raw.splitlines():
+        if not line.strip() or line.startswith(" ") or ":" not in line:
+            continue
+        k, v = line.split(":", 1)
+        v = v.strip()
+        try:
+            data[k.strip()] = json.loads(v)
+        except Exception:
+            data[k.strip()] = v.strip('"')
+    return data, body.lstrip("\n")
+
+
+def md_body(text):
+    out = []
+    for block in re.split(r"\n\s*\n", text):
+        b = block.strip()
+        if not b:
+            continue
+        if b.startswith("<"):
+            out.append(b)
+        elif b.startswith("### "):
+            out.append("<h3>%s</h3>" % esc(b[4:]))
+        elif b.startswith("## "):
+            out.append("<h2>%s</h2>" % esc(b[3:]))
+        elif b.startswith("- "):
+            items = "".join("<li>%s</li>" % esc(l[2:].strip()) for l in b.splitlines() if l.strip().startswith("-"))
+            out.append("<ul>%s</ul>" % items)
+        else:
+            out.append("<p>%s</p>" % esc(re.sub(r"\s*\n\s*", " ", b)))
+    return "\n".join(out)
+
+
+def load(kind):
+    d = os.path.join(CONTENT, kind)
+    items = []
+    if not os.path.isdir(d):
+        return items
+    for fn in sorted(os.listdir(d)):
+        if not fn.endswith(".md"):
+            continue
+        fm, body = parse_front_matter(open(os.path.join(d, fn), encoding="utf-8").read())
+        fm["_file"] = fn
+        fm["body"] = body
+        items.append(fm)
+    return items
+
+
+def article_path(a):
+    y, m, _ = (a["date"] + "-01-01").split("-")[:3]
+    return "/%s/%s/%s.html" % (y, m, a["slug"])
+
+
+def fmt_date(iso):
+    try:
+        d = datetime.date.fromisoformat(iso[:10])
+    except Exception:
+        return iso
+    if LANG == "ar":
+        ar = ["كانون الثاني", "شباط", "آذار", "نيسان", "أيار", "حزيران",
+              "تموز", "آب", "أيلول", "تشرين الأول", "تشرين الثاني", "كانون الأول"]
+        return "%d %s %d" % (d.day, ar[d.month - 1], d.year)
+    return "%d %s %d" % (d.day, MONTHS[d.month - 1], d.year)
+
+
+def read_time(body):
+    return max(1, round(len(strip_md(body).split()) / 200))
+
+
+def head(title, desc, path, canonical=None, extra="", robots=None):
+    canon = canonical if canonical is not None else ORIGIN + path
+    alt = "\n".join(
+        '  <link rel="alternate" hreflang="%s" href="%s%s">' % (code, base, path)
+        for code, _label, base in LANGS if code != LANG and code in ENABLED_LANGS
+    )
+    if robots is None:
+        robots = "noindex,nofollow" if NOINDEX else ""
+    robots_tag = ('<meta name="robots" content="%s">' % robots) if robots else ""
+    return """<!DOCTYPE html>
+<html lang="%s" dir="%s">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>%s</title>
+<meta name="description" content="%s">
+<meta name="author" content="%s">
+%s
+<link rel="canonical" href="%s">
+%s
+  <link rel="alternate" hreflang="%s" href="%s%s">
+<link rel="icon" href="/assets/logo.png" type="image/png">
+<link rel="apple-touch-icon" href="/assets/logo.png">
+<link rel="alternate" type="application/rss+xml" title="%s" href="/feed.xml">
+<meta property="og:site_name" content="%s">
+<meta property="og:type" content="website">
+<meta property="og:title" content="%s">
+<meta property="og:description" content="%s">
+<meta property="og:url" content="%s">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&family=Amiri:wght@700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/style.css">
+%s
+</head>
+<body>
+<script>try{if(localStorage.getItem('jb-mode')==='day')document.body.classList.add('day');}catch(e){}</script>
+""" % (LANG, DIR, esc(title), esc(desc), esc(SITE["author"]), robots_tag, esc(canon), alt,
+       LANG, ORIGIN, path, esc(SITE["name"]), esc(SITE["name"]), esc(title), esc(desc), esc(canon), extra)
+
+
+def header(active=""):
+    langs = "".join(
+        '<a class="lang%s" href="%s/" hreflang="%s">%s</a>' % (" on" if code == LANG else "", base, code, label)
+        for code, label, base in LANGS if code in ENABLED_LANGS
+    )
+    nav = "".join(
+        '<a class="pill%s" href="%s">%s</a>' % (" on" if active == c else "", section_url(c), esc(c))
+        for c in NAV
+    )
+    return """<header class="topbar">
+  <div class="wrap bar">
+    <button class="icon-btn menu-btn" id="menuBtn" aria-label="%s" aria-expanded="false"><span></span><span></span><span></span></button>
+    <div class="langs">%s</div>
+    <a class="brand" href="/">
+      <img class="brand-logo logo-night" src="/assets/logo-dark.svg" alt="%s" height="42">
+      <img class="brand-logo logo-day" src="/assets/logo-light.svg" alt="%s" height="42">
+      <span class="brand-text"><strong>%s</strong><small>%s</small></span>
+    </a>
+    <div class="tools">
+      <button class="icon-btn" id="modeBtn" aria-label="%s"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M12 3a9 9 0 1 0 9 9 7 7 0 0 1-9-9z" fill="currentColor"/></svg></button>
+      <button class="icon-btn" id="searchBtn" aria-label="%s"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M10 4a6 6 0 1 1 0 12 6 6 0 0 1 0-12zm0-2a8 8 0 1 0 5.3 14l4.4 4.4 1.4-1.4-4.4-4.4A8 8 0 0 0 10 2z" fill="currentColor"/></svg></button>
+    </div>
+  </div>
+  <div class="searchbar" id="searchBar" hidden>
+    <div class="wrap"><input id="q" type="search" placeholder="%s" autocomplete="off"><div id="results" class="results"></div></div>
+  </div>
+  <nav class="sections" aria-label="Sections"><div class="wrap scrollx">%s</div></nav>
+</header>
+""" % (esc(T["menu"]), langs, esc(T["logo_alt"]), esc(T["logo_alt"]), esc(SITE["name"]), esc(SITE["tagline"]),
+       esc(T["mode"]), esc(T["search"]), esc(T["search_ph"]), nav)
+
+
+def footer():
+    return """<footer class="site-foot">
+  <div class="wrap foot-grid">
+    <div class="foot-brand">
+      <img class="logo-night" src="/assets/logo-dark.svg" alt="" height="38">
+      <img class="logo-day" src="/assets/logo-light.svg" alt="" height="38">
+      <div><strong>%s</strong><small>%s</small></div>
+    </div>
+    <div class="foot-links">
+      <a href="/p/about.html">%s</a>
+      <a href="/p/editorial-policy.html">%s</a>
+      <a href="/p/contact.html">%s</a>
+      <a href="/feed.xml">RSS</a>
+    </div>
+    <div class="foot-ifj">
+      <span class="ifj-badge">IFJ</span>
+      <a href="https://www.ifj.org/" rel="noopener">%s</a>
+    </div>
+  </div>
+  <div class="wrap foot-bottom">
+    <span>© %d %s — %s</span>
+    <span class="foot-note">%s <a href="https://www.jafarbdran.com/" rel="noopener">%s</a></span>
+  </div>
+</footer>
+<script src="/assets/app.js" defer></script>
+</body>
+</html>
+""" % (esc(SITE["name"]), esc(SITE["tagline"]), esc(T["about"]), esc(T["policy"]), esc(T["contact"]), esc(T["ifj"]),
+       datetime.date.today().year, esc(SITE["name"]), esc(T["rights"]), esc(T["terms"]), esc(T["main_site"]))
+
+
+def card(a, big=False):
+    return """<article class="card%s">
+  <a class="card-link" href="%s">
+    <div class="thumb"><img src="%s" alt="" loading="lazy" width="640" height="360"></div>
+    <div class="card-body">
+      <span class="chip">%s</span>
+      <h3>%s</h3>
+      <p>%s</p>
+      <div class="meta"><span class="by">%s</span><span class="dot"></span><time datetime="%s">%s</time></div>
+    </div>
+  </a>
+</article>
+""" % (" card-lg" if big else "", article_path(a), esc(a.get("cover", "")), esc(a.get("category", "")),
+       esc(a.get("title", "")), esc(a.get("summary", "")), esc(SITE["author"]), esc(a["date"]), esc(fmt_date(a["date"])))
+
+
+def write(path, content):
+    full = os.path.join(OUT, path.lstrip("/"))
+    os.makedirs(os.path.dirname(full) or OUT, exist_ok=True)
+    open(full, "w", encoding="utf-8").write(content)
+
+
+def homepage(arts):
+    lead, top, latest = arts[0], arts[1:4], arts[4:8]
+    by_sec = {}
+    for a in arts:
+        by_sec.setdefault(a["category"], []).append(a)
+    top_html = "".join(card(a) for a in top)
+    latest_html = "".join(
+        """<li class="row">
+  <a href="%s"><div class="row-thumb"><img src="%s" alt="" loading="lazy" width="220" height="140"></div>
+  <div><span class="chip">%s</span><h4>%s</h4><div class="meta"><time datetime="%s">%s</time></div></div></a>
+</li>""" % (article_path(a), esc(a.get("cover", "")), esc(a["category"]), esc(a["title"]), a["date"], esc(fmt_date(a["date"])))
+        for a in latest)
+    blocks = []
+    for cat in NAV:
+        items = by_sec.get(cat, [])
+        if not items:
+            continue
+        blocks.append("""<section class="sec-block">
+  <div class="sec-head"><h2>%s</h2><a class="more" href="%s">%s %s</a></div>
+  <div class="grid-3">%s</div>
+</section>""" % (esc(cat), section_url(cat), esc(T["all"]), esc(cat), "".join(card(a) for a in items[:3])))
+    body = """<main class="wrap">
+  <section class="lead-wrap">%s</section>
+  <section class="sec-block"><div class="sec-head"><h2>%s</h2></div><div class="grid-3">%s</div></section>
+  <section class="sec-block"><div class="sec-head"><h2>%s</h2><a class="more" href="/feed.xml">RSS</a></div><ul class="rows">%s</ul></section>
+  %s
+</main>""" % (card(lead, big=True), esc(T["lead"]), top_html, esc(T["latest"]), latest_html, "\n".join(blocks))
+    return head(SITE["name"] + " | " + SITE["tagline"], SITE["desc"], "/") + header() + body + footer()
+
+
+def article_page(a, arts):
+    href = article_path(a)
+    schema = {
+        "@context": "https://schema.org", "@type": "NewsArticle",
+        "headline": a["title"], "description": a.get("summary", ""),
+        "datePublished": a["date"] + "T00:00:00+03:00", "dateModified": a["date"] + "T00:00:00+03:00",
+        "inLanguage": LANG, "mainEntityOfPage": ORIGIN + href,
+        "image": [ORIGIN + a.get("cover", "")],
+        "author": {"@type": "Person", "name": SITE["author"], "url": "https://www.jafarbdran.com/"},
+        "publisher": {"@type": "NewsMediaOrganization", "name": SITE["name"] + " | " + SITE["tagline"],
+                      "logo": {"@type": "ImageObject", "url": ORIGIN + "/assets/logo.png", "width": 512, "height": 512}},
+        "articleSection": a.get("category", ""), "keywords": ", ".join(a.get("tags", [])),
+    }
+    crumb = {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [
+        {"@type": "ListItem", "position": 1, "name": T["home"], "item": ORIGIN + "/"},
+        {"@type": "ListItem", "position": 2, "name": a.get("category", ""), "item": ORIGIN + section_url(a.get("category", ""))},
+        {"@type": "ListItem", "position": 3, "name": a["title"], "item": ORIGIN + href}]}
+    extra = '<script type="application/ld+json">%s</script>\n<script type="application/ld+json">%s</script>' % (
+        json.dumps(schema, ensure_ascii=False), json.dumps(crumb, ensure_ascii=False))
+    tags = "".join('<a class="tag" href="%s">%s</a>' % (section_url(a["category"]), esc(t)) for t in a.get("tags", [])[:6])
+    related = [x for x in arts if x["category"] == a["category"] and x["slug"] != a["slug"]][:3]
+    if len(related) < 3:
+        related += [x for x in arts if x["slug"] != a["slug"] and x not in related][:3 - len(related)]
+    rel_html = "".join('<li><a href="%s"><span class="chip">%s</span><h4>%s</h4></a></li>' % (article_path(x), esc(x["category"]), esc(x["title"])) for x in related)
+    body = """<main class="wrap article">
+  <nav class="crumbs"><a href="/">%s</a> <span>/</span> <a href="%s">%s</a></nav>
+  <article>
+    <div class="art-head">
+      <span class="chip chip-lg">%s</span>
+      <h1>%s</h1>
+      <p class="dek">%s</p>
+      <div class="byline"><span class="by">%s</span><span class="dot"></span><time datetime="%s">%s</time><span class="dot"></span><span class="rt">%d %s</span></div>
+    </div>
+    <figure class="art-cover"><img src="%s" alt="" width="1200" height="675"></figure>
+    <div class="art-body">%s</div>
+    <div class="art-tags">%s</div>
+    <div class="share">
+      <span>%s</span>
+      <button class="share-btn" data-share="copy">%s</button>
+      <a class="share-btn" href="https://twitter.com/intent/tweet?url=%s" target="_blank" rel="noopener">X</a>
+      <a class="share-btn" href="https://api.whatsapp.com/send?text=%s" target="_blank" rel="noopener">WhatsApp</a>
+    </div>
+  </article>
+  <section class="sec-block"><div class="sec-head"><h2>%s</h2></div><ul class="rel">%s</ul></section>
+</main>""" % (esc(T["home"]), section_url(a["category"]), esc(a["category"]), esc(a["category"]), esc(a["title"]),
+              esc(a.get("summary", "")), esc(SITE["author"]), a["date"], esc(fmt_date(a["date"])),
+              read_time(a["body"]), esc(T["read"]), esc(a.get("cover", "")), md_body(a["body"]), tags,
+              esc(T["share"]), esc(T["copy"]), quote(ORIGIN + href, safe=""), quote(ORIGIN + href + " " + a["title"], safe=""),
+              esc(T["related"]), rel_html)
+    return head(a["title"] + " | " + SITE["name"], a.get("summary", ""), href, extra=extra) + header(a["category"]) + body + footer()
+
+
+def section_page(cat, items, arts):
+    slug, desc = SECTIONS[cat]
+    path = "/sections/%s.html" % slug
+    canon = ORIGIN + "/search/label/" + quote(cat, safe="")
+    grid = "".join(card(a) for a in items) or '<p class="empty">%s</p>' % esc(T["empty"])
+    body = """<main class="wrap">
+  <header class="sec-hero"><h1>%s</h1><p>%s</p><span class="count">%d %s</span></header>
+  <div class="grid-3">%s</div>
+</main>""" % (esc(cat), esc(desc), len(items), esc(T["items"]), grid)
+    return head(cat + " | " + SITE["name"], desc, path, canonical=canon) + header(cat) + body + footer()
+
+
+def static_page(p, arts):
+    slug = p.get("slug") or p["_file"][:-3]
+    path = "/p/%s.html" % slug
+    body = """<main class="wrap page">
+  <header class="sec-hero"><h1>%s</h1></header>
+  <div class="art-body">%s</div>
+</main>""" % (esc(p.get("title", "")), md_body(p["body"]))
+    return head(p.get("title", "") + " | " + SITE["name"], p.get("summary", SITE["desc"]), path) + header() + body + footer()
+
+
+def stub_page(entry):
+    path, title, date = entry["path"], entry.get("title") or "", entry.get("date") or ""
+    date_html = ('<div class="byline"><span class="by">%s</span><span class="dot"></span><time datetime="%s">%s</time></div>'
+                 % (esc(SITE["author"]), esc(date), esc(fmt_date(date)))) if date else ""
+    schema = {"@context": "https://schema.org", "@type": "NewsArticle", "headline": title,
+              "datePublished": (date + "T00:00:00+03:00") if date else None,
+              "dateModified": (date + "T00:00:00+03:00") if date else None,
+              "inLanguage": LANG, "mainEntityOfPage": ORIGIN + path,
+              "author": {"@type": "Person", "name": SITE["author"], "url": "https://www.jafarbdran.com/"},
+              "publisher": {"@type": "NewsMediaOrganization", "name": SITE["name"] + " | " + SITE["tagline"],
+                            "logo": {"@type": "ImageObject", "url": ORIGIN + "/assets/logo.png", "width": 512, "height": 512}}}
+    extra = '<script type="application/ld+json">%s</script>' % json.dumps(schema, ensure_ascii=False)
+    body = """<main class="wrap page">
+  <nav class="crumbs"><a href="/">%s</a></nav>
+  <div class="art-head">
+    <span class="chip chip-lg">%s</span>
+    <h1>%s</h1>
+    %s
+  </div>
+  <div class="art-body">
+    <p>%s</p>
+    <p><a href="%s%s">%s</a></p>
+  </div>
+</main>""" % (esc(T["home"]), esc(T["stub_chip"]), esc(title), date_html, esc(T["stub_text"]),
+              ORIGIN.replace("en-news", "news") if LANG != "ar" else ORIGIN, path, esc(T["stub_link"]))
+    return head(title + " | " + SITE["name"], T["stub_chip"], path, extra=extra, robots="noindex,follow") + header() + body + footer()
+
+
+def sitemap(arts, pages):
+    urls = [(ORIGIN + "/", None)]
+    for a in arts:
+        urls.append((ORIGIN + article_path(a), a["date"]))
+    for cat in SECTIONS:
+        if any(a["category"] == cat for a in arts):
+            urls.append((ORIGIN + "/search/label/" + quote(cat, safe=""), None))
+    for p in pages:
+        urls.append((ORIGIN + "/p/%s.html" % (p.get("slug") or p["_file"][:-3]), None))
+    items = "".join("<url><loc>%s</loc>%s</url>" % (esc(u), "<lastmod>%s</lastmod>" % d if d else "") for u, d in urls)
+    return '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">%s</urlset>\n' % items
+
+
+def robots():
+    if NOINDEX:
+        return "User-agent: *\nDisallow: /\n"
+    return "User-agent: *\nAllow: /\n\nSitemap: %s/sitemap.xml\n" % ORIGIN
+
+
+def rss(arts):
+    now = datetime.datetime.now(datetime.timezone.utc).strftime("%a, %d %b %Y %H:%M:%S +0000")
+    items = []
+    for a in arts[:20]:
+        link = ORIGIN + article_path(a)
+        items.append("""<item>
+  <title>%s</title>
+  <link>%s</link>
+  <guid isPermaLink="true">%s</guid>
+  <pubDate>%s</pubDate>
+  <category>%s</category>
+  <description>%s</description>
+</item>""" % (esc(a["title"]), esc(link), esc(link), esc(a["date"]), esc(a["category"]), esc(a.get("summary", ""))))
+    return """<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+<channel>
+  <title>%s — %s</title>
+  <link>%s/</link>
+  <description>%s</description>
+  <language>%s</language>
+  <lastBuildDate>%s</lastBuildDate>
+  <atom:link href="%s/feed.xml" rel="self" type="application/rss+xml"/>
+  %s
+</channel>
+</rss>
+""" % (esc(SITE["name"]), esc(SITE["tagline"]), ORIGIN, esc(SITE["desc"]), LANG, now, ORIGIN, "\n".join(items))
+
+
+def blogger_feed(arts):
+    now = datetime.datetime.now(datetime.timezone.utc).strftime("%Y-%m-%dT%H:%M:%S.000+03:00")
+    items = []
+    for a in arts[:20]:
+        link = ORIGIN + article_path(a)
+        items.append("""<entry>
+  <id>tag:blogger.com,1999:blog-0.post-%s</id>
+  <published>%sT00:00:00.000+03:00</published>
+  <updated>%sT00:00:00.000+03:00</updated>
+  <title type="text">%s</title>
+  <content type="html">%s</content>
+  <link rel="alternate" type="text/html" href="%s" title="%s"/>
+  <author><name>%s</name><uri>https://www.jafarbdran.com/</uri></author>
+  <category scheme="http://www.blogger.com/atom/ns#" term="%s"/>
+</entry>""" % (a["slug"], a["date"], a["date"], esc(a["title"]), esc(md_body(a["body"])), esc(link), esc(a["title"]), esc(SITE["author"]), esc(a["category"])))
+    return """<?xml version="1.0" encoding="UTF-8"?>
+<feed xmlns="http://www.w3.org/2005/Atom" xmlns:openSearch="http://a9.com/-/spec/opensearchrss/1.0/">
+  <id>tag:blogger.com,1999:blog-0</id>
+  <updated>%s</updated>
+  <title type="text">%s — %s</title>
+  <subtitle type="text">%s</subtitle>
+  <link rel="http://schemas.google.com/g/2005#feed" type="application/atom+xml" href="%s/feeds/posts/default"/>
+  <link rel="alternate" type="text/html" href="%s/"/>
+  <link rel="self" type="application/atom+xml" href="%s/feeds/posts/default?alt=rss"/>
+  <author><name>%s</name></author>
+  <generator version="7.00">Blogger</generator>
+  <openSearch:totalResults>%d</openSearch:totalResults>
+  %s
+</feed>
+""" % (now, esc(SITE["name"]), esc(SITE["tagline"]), esc(SITE["desc"]), ORIGIN, ORIGIN, ORIGIN, esc(SITE["author"]), len(arts), "\n".join(items))
+
+
+def search_index(arts):
+    return json.dumps([{"t": a["title"], "u": article_path(a), "c": a["category"],
+                        "d": fmt_date(a["date"]), "s": a.get("summary", "")[:180]} for a in arts], ensure_ascii=False)
+
+
+def not_found():
+    body = """<main class="wrap page center">
+  <h1>404</h1><p>%s</p>
+  <p><a class="btn" href="/">%s</a></p>
+</main>""" % (esc(T["nf_text"]), esc(T["nf_btn"]))
+    return head(T["nf_title"] + " | " + SITE["name"], "404", "/404.html") + header() + body + footer()
+
+
+def main():
+    if os.path.isdir(OUT):
+        shutil.rmtree(OUT)
+    arts = load("articles")
+    for a in arts:
+        a.setdefault("slug", a["_file"][:-3])
+        a.setdefault("category", NAV[0])
+        a.setdefault("tags", [])
+    arts.sort(key=lambda a: a["date"], reverse=True)
+    pages = load("pages")
+    for p in pages:
+        p.setdefault("slug", p["_file"][:-3])
+
+    write("/index.html", homepage(arts))
+    for a in arts:
+        write(article_path(a), article_page(a, arts))
+    for cat in NAV:
+        write(section_url(cat), section_page(cat, [a for a in arts if a["category"] == cat], arts))
+    for p in pages:
+        write("/p/%s.html" % p["slug"], static_page(p, arts))
+    write("/404.html", not_found())
+    urlmap = []
+    mp = os.path.join(CONTENT, "urlmap.json")
+    if os.path.exists(mp):
+        urlmap = json.load(open(mp, encoding="utf-8"))
+    made = {"/", "/404.html", "/feed.xml", "/sitemap.xml", "/robots.txt"}
+    made |= set(article_path(a) for a in arts) | set(section_url(c) for c in NAV)
+    made |= set("/p/%s.html" % p["slug"] for p in pages)
+    missing = [e for e in urlmap if e["path"] not in made]
+    for e in missing:
+        write(e["path"], stub_page(e))
+    write("/sitemap.xml", sitemap(arts, pages))
+    write("/robots.txt", robots())
+    write("/feed.xml", rss(arts))
+    write("/feeds/posts/default", blogger_feed(arts))
+    write("/assets/search.json", search_index(arts))
+    write("/CNAME", ORIGIN.replace("https://", "").strip("/") + "\n")
+
+    src = os.path.join(ROOT, "assets")
+    for dirpath, _dirs, files in os.walk(src):
+        rel = os.path.relpath(dirpath, src)
+        target = os.path.join(OUT, "assets", rel) if rel != "." else os.path.join(OUT, "assets")
+        os.makedirs(target, exist_ok=True)
+        for f in files:
+            shutil.copy2(os.path.join(dirpath, f), os.path.join(target, f))
+    adm = os.path.join(ROOT, "admin")
+    if os.path.isdir(adm):
+        shutil.copytree(adm, os.path.join(OUT, "admin"))
+    open(os.path.join(OUT, ".nojekyll"), "w").close()
+    if BASE:
+        for dirpath, _dirs, files in os.walk(OUT):
+            for f in files:
+                if not f.endswith(".html"):
+                    continue
+                fp = os.path.join(dirpath, f)
+                s2 = open(fp, encoding="utf-8").read()
+                s2 = re.sub(r'(href|src)="/(?!/)', r'\1="%s/' % BASE, s2)
+                s2 = s2.replace("<body>", '<body data-base="%s">' % BASE, 1)
+                open(fp, "w", encoding="utf-8").write(s2)
+    print("built %s: %d articles, %d pages, %d stubs of %d mapped paths" % (LANG, len(arts), len(pages), len(missing), len(urlmap)))
+
+
+if __name__ == "__main__":
+    main()
