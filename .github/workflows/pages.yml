@@ -26,7 +26,7 @@ jobs:
         env:
           SITE_BASE: ''
           SITE_NOINDEX: '0'
-          SITE_LANGS: 'ar,ru'
+          SITE_LANGS: 'ar,en,es,de,fr,ru,pt'
         run: python3 build.py
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
