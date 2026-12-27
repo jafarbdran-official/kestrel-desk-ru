@@ -287,7 +287,7 @@ def article_page(a, arts):
     schema = {
         "@context": "https://schema.org", "@type": "NewsArticle",
         "headline": a["title"], "description": a.get("summary", ""),
-        "datePublished": a["date"] + "T00:00:00+03:00", "dateModified": a["date"] + "T00:00:00+03:00",
+        "datePublished": a["date"] + "T00:00:00+03:00", "dateModified": (a.get("updated") or a["date"]) + "T00:00:00+03:00",
         "inLanguage": LANG, "mainEntityOfPage": ORIGIN + href,
         "image": [ORIGIN + a.get("cover", "")],
         "author": {"@type": "Person", "name": SITE["author"], "url": "https://www.jafarbdran.com/"},
