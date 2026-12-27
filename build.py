@@ -393,6 +393,9 @@ def sitemap(arts, pages):
     urls = [(ORIGIN + "/", None)]
     for a in arts:
         urls.append((ORIGIN + article_path(a), a["date"]))
+    for cat in SECTIONS:
+        if any(a["category"] == cat for a in arts):
+            urls.append((ORIGIN + "/sections/%s.html" % SECTIONS[cat][0], None))
     for p in pages:
         urls.append((ORIGIN + "/p/%s.html" % (p.get("slug") or p["_file"][:-3]), None))
     items = "".join("<url><loc>%s</loc>%s</url>" % (esc(u), "<lastmod>%s</lastmod>" % d if d else "") for u, d in urls)
