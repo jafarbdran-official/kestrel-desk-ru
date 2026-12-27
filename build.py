@@ -336,7 +336,7 @@ def article_page(a, arts):
 def section_page(cat, items, arts):
     slug, desc = SECTIONS[cat]
     path = "/sections/%s.html" % slug
-    canon = ORIGIN + "/search/label/" + quote(cat, safe="")
+    canon = ORIGIN + path
     grid = "".join(card(a) for a in items) or '<p class="empty">%s</p>' % esc(T["empty"])
     body = """<main class="wrap">
   <header class="sec-hero"><h1>%s</h1><p>%s</p><span class="count">%d %s</span></header>
@@ -367,29 +367,31 @@ def stub_page(entry):
               "publisher": {"@type": "NewsMediaOrganization", "name": SITE["name"] + " | " + SITE["tagline"],
                             "logo": {"@type": "ImageObject", "url": ORIGIN + "/assets/logo.png", "width": 512, "height": 512}}}
     extra = '<script type="application/ld+json">%s</script>' % json.dumps(schema, ensure_ascii=False)
+    link_html = ""
+    if entry.get("match"):
+        link_html = '<p><a href="%s">%s</a></p>' % (esc(entry["match"]), esc(T["stub_link"]))
+    elif entry.get("orig"):
+        link_html = '<p><a href="%s%s">%s</a></p>' % (ORIGIN.replace("en-news", "news") if LANG != "ar" else ORIGIN, entry["orig"], esc(T["stub_link"]))
     body = """<main class="wrap page">
   <nav class="crumbs"><a href="/">%s</a></nav>
   <div class="art-head">
     <span class="chip chip-lg">%s</span>
-    <h1>%s</h1>
+    %s
     %s
   </div>
   <div class="art-body">
     <p>%s</p>
-    <p><a href="%s%s">%s</a></p>
+    %s
   </div>
-</main>""" % (esc(T["home"]), esc(T["stub_chip"]), esc(title), date_html, esc(T["stub_text"]),
-              ORIGIN.replace("en-news", "news") if LANG != "ar" else ORIGIN, path, esc(T["stub_link"]))
-    return head(title + " | " + SITE["name"], T["stub_chip"], path, extra=extra, robots="noindex,follow") + header() + body + footer()
+</main>""" % (esc(T["home"]), esc(T["stub_chip"]), ('<h1>%s</h1>' % esc(title)) if title else "", date_html, esc(T["stub_text"]), link_html)
+    doc_title = (title + " | " + SITE["name"]) if title else SITE["name"]
+    return head(doc_title, T["stub_chip"], path, extra=extra, robots="noindex,follow") + header() + body + footer()
 
 
 def sitemap(arts, pages):
     urls = [(ORIGIN + "/", None)]
     for a in arts:
         urls.append((ORIGIN + article_path(a), a["date"]))
-    for cat in SECTIONS:
-        if any(a["category"] == cat for a in arts):
-            urls.append((ORIGIN + "/search/label/" + quote(cat, safe=""), None))
     for p in pages:
         urls.append((ORIGIN + "/p/%s.html" % (p.get("slug") or p["_file"][:-3]), None))
     items = "".join("<url><loc>%s</loc>%s</url>" % (esc(u), "<lastmod>%s</lastmod>" % d if d else "") for u, d in urls)
