@@ -130,6 +130,7 @@ def head(title, desc, path, canonical=None, extra="", robots=None):
         '  <link rel="alternate" hreflang="%s" href="%s%s">' % (code, base, path)
         for code, _label, base in LANGS if code != LANG and code in ENABLED_LANGS
     )
+    alt += "\n" + '  <link rel="alternate" hreflang="x-default" href="%s%s">' % (next(b for c, _l, b in LANGS if c == "ar"), path)
     if robots is None:
         robots = "noindex,nofollow" if NOINDEX else ""
     robots_tag = ('<meta name="robots" content="%s">' % robots) if robots else ""
