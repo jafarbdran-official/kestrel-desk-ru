@@ -617,6 +617,27 @@ def author_page(pages, arts):
                 extra=extra, og_type="profile") + header() + body + footer()
 
 
+
+SHORT_MIN = 800
+
+
+def short_bodies(arts):
+    """A new article whose body is under SHORT_MIN characters is a stub, not an article."""
+    baseline = set()
+    bp = os.path.join(CONTENT, "short-baseline.json")
+    if os.path.exists(bp):
+        baseline = set(json.load(open(bp, encoding="utf-8")))
+    bad = []
+    for a in arts:
+        if a["slug"] in baseline:
+            continue
+        plain = re.sub(r"<[^>]+>", "", a.get("body") or "")
+        plain = re.sub(r"\s+", " ", plain).strip()
+        if len(plain) < SHORT_MIN:
+            bad.append((a["slug"], len(plain)))
+    return bad
+
+
 def sitemap(arts, pages):
     urls = [(ORIGIN + "/", None)]
     for a in arts:
@@ -749,6 +770,9 @@ def main():
                              "regenerate it before pushing: %s" % (len(stale), LANG, ", ".join(stale[:3])))
     for slug, why in slug_problems(arts):
         print("BUILD FAILED: slug %r: %s" % (slug, why))
+        raise SystemExit(1)
+    for slug, size in short_bodies(arts):
+        print("BUILD FAILED: %r has only %d characters of body, that is a stub not an article" % (slug, size))
         raise SystemExit(1)
 
     pages = load("pages")
