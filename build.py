@@ -36,6 +36,59 @@ LANGS = [
     ("pt", "PT", "https://pt-news.jafarbdran.com"),
 ]
 
+# ---- cross-language links -------------------------------------------------
+# hreflang comes from content/langindex.json, which is generated from all seven
+# sites: it records the paths each site really serves, and the few articles whose
+# slug differs between languages. A sibling link is only written when the index
+# says that site serves that path, so an alternate can never point at a 404.
+ALT_STATS = {"paired": 0, "self": 0}
+try:
+    LANGINDEX = json.load(open(os.path.join(CONTENT, "langindex.json"), encoding="utf-8"))
+except Exception:
+    LANGINDEX = None
+    print("WARNING: content/langindex.json missing: hreflang falls back to self only")
+
+
+def alternates(path, date=None):
+    """Alternate-language links for one page, from the index, never from its slug."""
+    self_base = next(b for c, _l, b in LANGS if c == LANG)
+    lines = ['  <link rel="alternate" hreflang="%s" href="%s%s">' % (LANG, self_base, path)]
+    targets = {}
+    universal = set(LANGINDEX.get("universal", [])) if LANGINDEX else set()
+    if LANGINDEX:
+        served = LANGINDEX["served"]
+        if path in universal:
+            # home, section and static pages sit at the same path on every site
+            targets = {c: path for c, _l, _b in LANGS if c != LANG and c in ENABLED_LANGS}
+        else:
+            for g in LANGINDEX.get("groups", []):
+                if g["paths"].get(LANG) == path:
+                    targets = {c: p for c, p in g["paths"].items() if c != LANG and c in ENABLED_LANGS}
+                    break
+            else:
+                for code, _label, _base in LANGS:
+                    if code == LANG or code not in ENABLED_LANGS:
+                        continue
+                    known = served.get(code, {})
+                    if path in known and (not date or known[path] == date):
+                        targets[code] = path
+    for code, _label, base in LANGS:
+        p = targets.get(code)
+        if not p:
+            continue
+        if LANGINDEX and path not in universal and not served.get(code, {}).get(p):
+            raise SystemExit("BUILD FAILED: hreflang %s -> %s is not a path %s serves in "
+                             "content/langindex.json" % (path, p, code))
+        lines.append('  <link rel="alternate" hreflang="%s" href="%s%s">' % (code, base, p))
+    default = path if LANG == "ar" else targets.get("ar")
+    if default and "ar" in ENABLED_LANGS:
+        lines.append('  <link rel="alternate" hreflang="x-default" href="%s%s">'
+                     % (next(b for c, _l, b in LANGS if c == "ar"), default))
+    ALT_STATS["paired" if len(lines) > 1 else "self"] += 1
+    return "\n".join(lines)
+
+
+
 
 def section_url(cat):
     s = SECTIONS.get(cat)
@@ -124,13 +177,9 @@ def read_time(body):
     return max(1, round(len(strip_md(body).split()) / 200))
 
 
-def head(title, desc, path, canonical=None, extra="", robots=None):
+def head(title, desc, path, canonical=None, extra="", robots=None, date=None):
     canon = canonical if canonical is not None else ORIGIN + path
-    alt = "\n".join(
-        '  <link rel="alternate" hreflang="%s" href="%s%s">' % (code, base, path)
-        for code, _label, base in LANGS if code != LANG and code in ENABLED_LANGS
-    )
-    alt += "\n" + '  <link rel="alternate" hreflang="x-default" href="%s%s">' % (next(b for c, _l, b in LANGS if c == "ar"), path)
+    alt = alternates(path, date)
     if robots is None:
         robots = "noindex,nofollow" if NOINDEX else ""
     robots_tag = ('<meta name="robots" content="%s">' % robots) if robots else ""
@@ -145,7 +194,6 @@ def head(title, desc, path, canonical=None, extra="", robots=None):
 %s
 <link rel="canonical" href="%s">
 %s
-  <link rel="alternate" hreflang="%s" href="%s%s">
 <link rel="icon" href="/assets/logo.png" type="image/png">
 <link rel="apple-touch-icon" href="/assets/logo.png">
 <link rel="alternate" type="application/rss+xml" title="%s" href="/feed.xml">
@@ -164,7 +212,7 @@ def head(title, desc, path, canonical=None, extra="", robots=None):
 <body>
 <script>try{if(localStorage.getItem('jb-mode')==='day')document.body.classList.add('day');}catch(e){}</script>
 """ % (LANG, DIR, esc(title), esc(desc), esc(SITE["author"]), robots_tag, esc(canon), alt,
-       LANG, ORIGIN, path, esc(SITE["name"]), esc(SITE["name"]), esc(title), esc(desc), esc(canon), extra)
+       esc(SITE["name"]), esc(SITE["name"]), esc(title), esc(desc), esc(canon), extra)
 
 
 def header(active=""):
@@ -349,7 +397,7 @@ def article_page(a, arts):
               read_time(a["body"]), esc(T["read"]), esc(a.get("cover", "")), md_body(a["body"]), tags,
               esc(T["share"]), esc(T["copy"]), quote(ORIGIN + href, safe=""), quote(ORIGIN + href + " " + a["title"], safe=""),
               esc(T["related"]), rel_html)
-    return head(a["title"] + " | " + SITE["name"], a.get("summary", ""), href, extra=extra) + header(a["category"]) + body + footer()
+    return head(a["title"] + " | " + SITE["name"], a.get("summary", ""), href, extra=extra, date=a["date"]) + header(a["category"]) + body + footer()
 
 
 def section_page(cat, items, arts):
@@ -404,7 +452,7 @@ def stub_page(entry):
   </div>
 </main>""" % (esc(T["home"]), esc(T["stub_chip"]), ('<h1>%s</h1>' % esc(title)) if title else "", date_html, esc(T["stub_text"]), link_html)
     doc_title = (title + " | " + SITE["name"]) if title else SITE["name"]
-    return head(doc_title, T["stub_chip"], path, extra=extra, robots="noindex,follow") + header() + body + footer()
+    return head(doc_title, T["stub_chip"], path, extra=extra, robots="noindex,follow", date=date) + header() + body + footer()
 
 
 def sitemap(arts, pages):
