@@ -26,6 +26,17 @@ NAV = CFG["nav"]
 SECTIONS = {k: tuple(v) for k, v in CFG["sections"].items()}
 MONTHS = CFG["months"]
 
+SAME_AS = [
+    "https://www.jafarbdran.com/",
+    "https://x.com/Jafarbdran3",
+    "https://instagram.com/jafar_bdran",
+    "https://www.facebook.com/jafarbadran4",
+    "https://www.linkedin.com/in/jafar-bader2/",
+    "https://t.me/jafarbdran",
+    "https://t.me/jbjafarbdran",
+]
+
+
 LANGS = [
     ("ar", "AR", "https://news.jafarbdran.com"),
     ("en", "EN", "https://en-news.jafarbdran.com"),
@@ -368,7 +379,7 @@ def article_page(a, arts):
         "image": [ORIGIN + a.get("cover", "")],
         "author": {"@type": "Person", "name": SITE["author"], "url": "https://www.jafarbdran.com/"},
         "publisher": {"@type": "NewsMediaOrganization", "name": SITE["name"] + " | " + SITE["tagline"],
-                      "url": ORIGIN + "/", "sameAs": ["https://www.jafarbdran.com/"],
+                      "url": ORIGIN + "/", "sameAs": SAME_AS,
                       "logo": {"@type": "ImageObject", "url": ORIGIN + "/assets/logo.png", "width": 512, "height": 512}},
         "articleSection": a.get("category", ""), "keywords": ", ".join(a.get("tags", [])),
     }
@@ -546,7 +557,7 @@ def site_schema():
         "name": SITE["name"] + " | " + SITE["tagline"],
         "url": ORIGIN + "/",
         "logo": {"@type": "ImageObject", "url": ORIGIN + "/assets/logo.png", "width": 512, "height": 512},
-        "sameAs": ["https://www.jafarbdran.com/"],
+        "sameAs": SAME_AS,
     }
     web = {
         "@context": "https://schema.org", "@type": "WebSite",
