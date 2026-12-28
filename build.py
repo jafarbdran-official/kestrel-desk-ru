@@ -246,14 +246,32 @@ def card(a, big=False):
        esc(a.get("title", "")), esc(a.get("summary", "")), esc(SITE["author"]), esc(a["date"]), esc(fmt_date(a["date"])))
 
 
+COVER_IMG_RE = re.compile(r'<img([^>]*?)src="(/assets/covers/[^"]+?\.webp)"([^>]*?)>')
+
+
+def add_srcset(html):
+    """Give every cover image a 640w variant and a sizes hint so phones fetch a small file."""
+    def repl(m):
+        path = m.group(2)
+        variant = path[:-5] + "-640.webp"
+        if not os.path.exists(os.path.join(ROOT, variant.lstrip("/"))):
+            return m.group(0)
+        return ('<img%ssrc="%s" srcset="%s 640w, %s 1200w" '
+                'sizes="(max-width:720px) 100vw, 640px" decoding="async"%s>'
+                % (m.group(1), path, variant, path, m.group(3)))
+    return COVER_IMG_RE.sub(repl, html)
+
+
 def write(path, content):
+    if path.endswith('.html'):
+        content = add_srcset(content)
     full = os.path.join(OUT, path.lstrip("/"))
     os.makedirs(os.path.dirname(full) or OUT, exist_ok=True)
     open(full, "w", encoding="utf-8").write(content)
 
 
 def homepage(arts):
-    lead, top, latest = arts[0], arts[1:4], arts[4:8]
+    lead, top, latest = arts[0], arts[1:4], arts[4:12]
     by_sec = {}
     for a in arts:
         by_sec.setdefault(a["category"], []).append(a)
@@ -261,7 +279,7 @@ def homepage(arts):
     latest_html = "".join(
         """<li class="row">
   <a href="%s"><div class="row-thumb"><img src="%s" alt="" loading="lazy" width="220" height="140"></div>
-  <div><span class="chip">%s</span><h4>%s</h4><div class="meta"><time datetime="%s">%s</time></div></div></a>
+  <div class="row-txt"><span class="chip">%s</span><h4>%s</h4><div class="meta"><time datetime="%s">%s</time></div></div></a>
 </li>""" % (article_path(a), esc(a.get("cover", "")), esc(a["category"]), esc(a["title"]), a["date"], esc(fmt_date(a["date"])))
         for a in latest)
     blocks = []

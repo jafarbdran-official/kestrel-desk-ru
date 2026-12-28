@@ -217,3 +217,21 @@ body.day .logo-day{display:block}
 .empty{color:var(--muted);font-size:15px;padding:26px;border:1px dashed var(--line);border-radius:14px;text-align:center}
 body.day .testbar{background:linear-gradient(90deg,rgba(201,162,39,.22),rgba(201,162,39,.10));color:#4A3B14}
 body.day .testbar a{color:#6B5310}
+
+/* ---- mobile fixes (28/12) ---- */
+img{max-width:100%;height:auto}
+.thumb img,.row-thumb img,.art-cover img{width:100%;height:100%;object-fit:cover;display:block}
+.thumb,.row-thumb,.art-cover{overflow:hidden;background:var(--navy-700)}
+.thumb{aspect-ratio:16/9}
+.row a{display:flex;align-items:center;gap:12px;flex-wrap:nowrap}
+.row-thumb{flex:0 0 118px;width:118px;height:74px;aspect-ratio:16/10;border-radius:10px}
+.row-txt{min-width:0;flex:1 1 auto}
+.row-txt h4{margin:6px 0 4px}
+@media (max-width:720px){
+  .scrollx{flex-wrap:wrap;overflow:visible;row-gap:6px;padding-block:8px}
+  .pill{font-size:12.5px;padding:5px 11px}
+  .row-thumb{flex:0 0 96px;width:96px;height:60px}
+  .row h4{font-size:14.5px;line-height:1.4}
+  .card-lg .thumb{aspect-ratio:16/10}
+  .art-cover img{max-height:62vh}
+}
