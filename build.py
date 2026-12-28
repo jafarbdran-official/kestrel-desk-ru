@@ -177,9 +177,9 @@ def read_time(body):
     return max(1, round(len(strip_md(body).split()) / 200))
 
 
-def head(title, desc, path, canonical=None, extra="", robots=None, date=None):
+def head(title, desc, path, canonical=None, extra="", robots=None, date=None, no_alternates=False):
     canon = canonical if canonical is not None else ORIGIN + path
-    alt = alternates(path, date)
+    alt = "" if no_alternates else alternates(path, date)
     if robots is None:
         robots = "noindex,nofollow" if NOINDEX else ""
     robots_tag = ('<meta name="robots" content="%s">' % robots) if robots else ""
@@ -397,7 +397,12 @@ def article_page(a, arts):
               read_time(a["body"]), esc(T["read"]), esc(a.get("cover", "")), md_body(a["body"]), tags,
               esc(T["share"]), esc(T["copy"]), quote(ORIGIN + href, safe=""), quote(ORIGIN + href + " " + a["title"], safe=""),
               esc(T["related"]), rel_html)
-    return head(a["title"] + " | " + SITE["name"], a.get("summary", ""), href, extra=extra, date=a["date"]) + header(a["category"]) + body + footer()
+    dup = a.get("canonical")
+    return head(a["title"] + " | " + SITE["name"], a.get("summary", ""), href,
+                canonical=(ORIGIN + dup if dup else None),
+                extra=extra, date=None if dup else a["date"],
+                robots="noindex,follow" if dup else None,
+                no_alternates=bool(dup)) + header(a["category"]) + body + footer()
 
 
 def section_page(cat, items, arts):
@@ -517,6 +522,8 @@ def slug_problems(arts):
 def sitemap(arts, pages):
     urls = [(ORIGIN + "/", None)]
     for a in arts:
+        if a.get("noindex"):
+            continue
         urls.append((ORIGIN + article_path(a), a["date"]))
     for cat in SECTIONS:
         if any(a["category"] == cat for a in arts):
