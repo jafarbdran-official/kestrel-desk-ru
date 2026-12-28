@@ -2,7 +2,7 @@
 title: "Barracuda закрывает дыру в почтовом шлюзе: патч останавливает вход, но не вошедшего"
 date: "2026-12-19"
 category: "Уязвимости"
-slug: "blog-post_19"
+slug: "barracuda-mail-gateway-patch-stops-entry"
 summary: "18 декабря Barracuda Networks объявила об обновлении безопасности для устройства Email Security Gateway (ESG), закрывающем уязвимость, использованную в реальных атаках, под номером CVE-2026-151754, о которой сообщила Mandiant."
 cover: "/assets/covers/blog-post_19.webp"
 tags: ["Barracuda", "почтовый шлюз", "CVE-2026-151754", "эксплуатация", "патчи"]
