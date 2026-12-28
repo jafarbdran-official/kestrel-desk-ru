@@ -204,9 +204,6 @@ def head(title, desc, path, canonical=None, extra="", robots=None, date=None, no
 <meta property="og:description" content="%s">
 <meta property="og:url" content="%s">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&family=Amiri:wght@700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/assets/style.css">
 %s
 </head>
