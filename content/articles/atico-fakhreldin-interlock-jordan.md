@@ -1,6 +1,6 @@
 ---
 title: "Иордания: группировка-вымогатель заявляет о 38 ГБ данных ATICO-Fakhreldin, компания молчит"
-date: "2026-12-27"
+date: "2026-12-28"
 category: "Вымогатели"
 slug: "atico-fakhreldin-interlock-jordan"
 summary: "Джафар Будран"
