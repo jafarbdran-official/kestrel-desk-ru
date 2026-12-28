@@ -660,8 +660,11 @@ def main():
     write("/index.html", homepage(arts))
     for a in arts:
         write(article_path(a), article_page(a, arts))
-    for cat in NAV:
-        write(section_url(cat), section_page(cat, [a for a in arts if a["category"] == cat], arts))
+    # every category an article uses gets its own page, even when it has no nav pill
+    for cat in SECTIONS:
+        items = [a for a in arts if a["category"] == cat]
+        if items:
+            write(section_url(cat), section_page(cat, items, arts))
     for p in pages:
         write("/p/%s.html" % p["slug"], static_page(p, arts))
     write("/404.html", not_found())
