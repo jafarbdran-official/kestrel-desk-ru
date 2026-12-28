@@ -577,6 +577,12 @@ def main():
         a.setdefault("tags", [])
     arts.sort(key=lambda a: a["date"], reverse=True)
     assert_no_production_notes(arts)
+    # a stale cross-language index would silently drop hreflang: catch it here
+    if LANGINDEX:
+        stale = [article_path(a) for a in arts if article_path(a) not in LANGINDEX["served"].get(LANG, {})]
+        if stale:
+            raise SystemExit("BUILD FAILED: %d article(s) are missing from content/langindex.json (%s), "
+                             "regenerate it before pushing: %s" % (len(stale), LANG, ", ".join(stale[:3])))
     pages = load("pages")
     for p in pages:
         p.setdefault("slug", p["_file"][:-3])
