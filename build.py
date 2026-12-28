@@ -137,7 +137,9 @@ def md_body(text):
             items = "".join("<li>%s</li>" % esc(l[2:].strip()) for l in b.splitlines() if l.strip().startswith("-"))
             out.append("<ul>%s</ul>" % items)
         else:
-            out.append("<p>%s</p>" % esc(re.sub(r"\s*\n\s*", " ", b)))
+            para = esc(re.sub(r"\s*\n\s*", " ", b))
+            para = re.sub(r"\*\*(.+?)\*\*", r"<strong>\1</strong>", para)
+            out.append("<p>%s</p>" % para)
     return "\n".join(out)
 
 
@@ -245,6 +247,16 @@ def header(active=""):
        esc(T["mode"]), esc(T["search"]), esc(T["search_ph"]), nav)
 
 
+
+def legal_links():
+    """Footer links to the terms and privacy pages."""
+    return ('<a href="/p/terms.html">%s</a> · <a href="/p/privacy.html">%s</a>'
+            % (LEGAL_LABELS[0], LEGAL_LABELS[1]))
+
+
+LEGAL_LABELS = ('Условия использования', 'Конфиденциальность')
+
+
 def footer():
     return """<footer class="site-foot">
   <div class="wrap foot-grid">
@@ -266,14 +278,14 @@ def footer():
   </div>
   <div class="wrap foot-bottom">
     <span>© %d %s — %s</span>
-    <span class="foot-note">%s <a href="https://www.jafarbdran.com/" rel="noopener">%s</a></span>
+    <span class="foot-note">%s</span>
   </div>
 </footer>
 <script src="/assets/app.js" defer></script>
 </body>
 </html>
 """ % (esc(SITE["name"]), esc(SITE["tagline"]), esc(T["about"]), esc(T["policy"]), esc(T["contact"]), esc(T["ifj"]),
-       datetime.date.today().year, esc(SITE["name"]), esc(T["rights"]), esc(T["terms"]), esc(T["main_site"]))
+       datetime.date.today().year, esc(SITE["name"]), esc(T["rights"]), legal_links())
 
 
 def card(a, big=False):
@@ -427,8 +439,10 @@ def static_page(p, arts):
     path = "/p/%s.html" % slug
     body = """<main class="wrap page">
   <header class="sec-hero"><h1>%s</h1></header>
-  <div class="art-body">%s</div>
-</main>""" % (esc(p.get("title", "")), md_body(p["body"]))
+  <div class="art-body"%s>%s</div>
+</main>""" % (esc(p.get("title", "")),
+              ' dir="rtl" style="text-align:right"' if p.get("dir") == "rtl" else "",
+              md_body(p["body"]))
     return head(p.get("title", "") + " | " + SITE["name"], p.get("summary", SITE["desc"]), path) + header() + body + footer()
 
 
