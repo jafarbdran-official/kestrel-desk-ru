@@ -177,11 +177,13 @@ def read_time(body):
     return max(1, round(len(strip_md(body).split()) / 200))
 
 
-def head(title, desc, path, canonical=None, extra="", robots=None, date=None, no_alternates=False):
+def head(title, desc, path, canonical=None, extra="", robots=None, date=None, no_alternates=False, og_type="website"):
     canon = canonical if canonical is not None else ORIGIN + path
     alt = "" if no_alternates else alternates(path, date)
     if robots is None:
         robots = "noindex,nofollow" if NOINDEX else ""
+    ogt = '<meta property="og:type" content="%s">' % og_type
+    extra = (ogt + "\n" + extra) if extra else ogt
     robots_tag = ('<meta name="robots" content="%s">' % robots) if robots else ""
     return """<!DOCTYPE html>
 <html lang="%s" dir="%s">
@@ -198,7 +200,6 @@ def head(title, desc, path, canonical=None, extra="", robots=None, date=None, no
 <link rel="apple-touch-icon" href="/assets/logo.png">
 <link rel="alternate" type="application/rss+xml" title="%s" href="/feed.xml">
 <meta property="og:site_name" content="%s">
-<meta property="og:type" content="website">
 <meta property="og:title" content="%s">
 <meta property="og:description" content="%s">
 <meta property="og:url" content="%s">
@@ -345,7 +346,7 @@ def homepage(arts):
   <section class="sec-block"><div class="sec-head"><h2>%s</h2><a class="more" href="/feed.xml">RSS</a></div><ul class="rows">%s</ul></section>
   %s
 </main>""" % (card(lead, big=True), esc(T["lead"]), top_html, esc(T["latest"]), latest_html, "\n".join(blocks))
-    return head(SITE["name"] + " | " + SITE["tagline"], SITE["desc"], "/") + header() + body + footer()
+    return head(SITE["name"] + " | " + SITE["tagline"], SITE["desc"], "/", extra=site_schema()) + header() + body + footer()
 
 
 def article_page(a, arts):
@@ -358,6 +359,7 @@ def article_page(a, arts):
         "image": [ORIGIN + a.get("cover", "")],
         "author": {"@type": "Person", "name": SITE["author"], "url": "https://www.jafarbdran.com/"},
         "publisher": {"@type": "NewsMediaOrganization", "name": SITE["name"] + " | " + SITE["tagline"],
+                      "url": ORIGIN + "/", "sameAs": ["https://www.jafarbdran.com/"],
                       "logo": {"@type": "ImageObject", "url": ORIGIN + "/assets/logo.png", "width": 512, "height": 512}},
         "articleSection": a.get("category", ""), "keywords": ", ".join(a.get("tags", [])),
     }
@@ -398,11 +400,17 @@ def article_page(a, arts):
               esc(T["share"]), esc(T["copy"]), quote(ORIGIN + href, safe=""), quote(ORIGIN + href + " " + a["title"], safe=""),
               esc(T["related"]), rel_html)
     dup = a.get("canonical")
+    stamp = (a.get("updated") or a["date"]) + "T00:00:00+03:00"
+    extra = ('<meta property="article:published_time" content="%sT00:00:00+03:00">\n'
+             '<meta property="article:modified_time" content="%s">\n'
+             '<meta property="article:author" content="%s">\n'
+             '<meta property="article:section" content="%s">\n%s'
+             % (a["date"], stamp, esc(SITE["author"]), esc(a.get("category", "")), extra))
     return head(a["title"] + " | " + SITE["name"], a.get("summary", ""), href,
                 canonical=(ORIGIN + dup if dup else None),
                 extra=extra, date=None if dup else a["date"],
                 robots="noindex,follow" if dup else None,
-                no_alternates=bool(dup)) + header(a["category"]) + body + footer()
+                no_alternates=bool(dup), og_type="article") + header(a["category"]) + body + footer()
 
 
 def section_page(cat, items, arts):
@@ -519,6 +527,74 @@ def slug_problems(arts):
     return bad
 
 
+
+def site_schema():
+    """Organization and WebSite JSON-LD for the homepage."""
+    org = {
+        "@context": "https://schema.org", "@type": "NewsMediaOrganization",
+        "name": SITE["name"] + " | " + SITE["tagline"],
+        "url": ORIGIN + "/",
+        "logo": {"@type": "ImageObject", "url": ORIGIN + "/assets/logo.png", "width": 512, "height": 512},
+        "sameAs": ["https://www.jafarbdran.com/"],
+    }
+    web = {
+        "@context": "https://schema.org", "@type": "WebSite",
+        "name": SITE["name"], "url": ORIGIN + "/", "inLanguage": LANG,
+        "publisher": {"@type": "Organization", "name": SITE["name"], "url": ORIGIN + "/"},
+        "potentialAction": {"@type": "SearchAction",
+                            "target": ORIGIN + "/?q={search_term_string}",
+                            "query-input": "required name=search_term_string"},
+    }
+    return ('<script type="application/ld+json">%s</script>\n<script type="application/ld+json">%s</script>'
+            % (json.dumps(org, ensure_ascii=False), json.dumps(web, ensure_ascii=False)))
+
+
+def news_sitemap(arts):
+    """Google News sitemap: the articles published in the last two days."""
+    today = datetime.date.today()
+    recent = []
+    for a in arts:
+        try:
+            d = datetime.date.fromisoformat(a["date"][:10])
+        except Exception:
+            continue
+        if (today - d).days <= 1:
+            recent.append(a)
+    items = "".join(
+        "<url><loc>%s</loc><news:news><news:publication><news:name>%s</news:name>"
+        "<news:language>%s</news:language></news:publication>"
+        "<news:publication_date>%sT00:00:00+03:00</news:publication_date>"
+        "<news:title>%s</news:title></news:news></url>"
+        % (esc(ORIGIN + article_path(a)), esc(SITE["name"]), LANG, a["date"], esc(a["title"]))
+        for a in recent)
+    return ('<?xml version="1.0" encoding="UTF-8"?>\n'
+            '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" '
+            'xmlns:news="http://www.google.com/schemas/sitemap-news/0.9">%s</urlset>\n' % items)
+
+
+def author_page(pages, arts):
+    """The author page: the about text plus every article on this site."""
+    about = None
+    for p in pages:
+        if (p.get("slug") or p["_file"][:-3]) == "about":
+            about = p
+    bio = md_body(about["body"]) if about else ""
+    person = {"@context": "https://schema.org", "@type": "Person", "name": SITE["author"],
+              "url": ORIGIN + "/author/jafar.html", "jobTitle": SITE["tagline"],
+              "worksFor": {"@type": "Organization", "name": SITE["name"], "url": ORIGIN + "/"},
+              "sameAs": ["https://www.jafarbdran.com/"]}
+    items = "".join('<li><a href="%s">%s</a><div class="meta"><time datetime="%s">%s</time></div></li>'
+                    % (article_path(a), esc(a["title"]), a["date"], esc(fmt_date(a["date"]))) for a in arts)
+    body = """<main class="wrap page">
+  <header class="sec-hero"><h1>%s</h1></header>
+  <div class="art-body">%s</div>
+  <section class="sec-block"><ul class="rel">%s</ul></section>
+</main>""" % (esc(SITE["author"]), bio, items)
+    extra = '<script type="application/ld+json">%s</script>' % json.dumps(person, ensure_ascii=False)
+    return head(SITE["author"] + " | " + SITE["name"], SITE["desc"], "/author/jafar.html",
+                extra=extra, og_type="profile") + header() + body + footer()
+
+
 def sitemap(arts, pages):
     urls = [(ORIGIN + "/", None)]
     for a in arts:
@@ -537,7 +613,7 @@ def sitemap(arts, pages):
 def robots():
     if NOINDEX:
         return "User-agent: *\nDisallow: /\n"
-    return "User-agent: *\nAllow: /\n\nSitemap: %s/sitemap.xml\n" % ORIGIN
+    return ("User-agent: *\nAllow: /\n\nSitemap: %s/sitemap.xml\nSitemap: %s/news-sitemap.xml\n" % (ORIGIN, ORIGIN))
 
 
 def rss(arts):
@@ -689,6 +765,8 @@ def main():
         if old not in made:
             write(old, redirect_page(old, new))
     write("/sitemap.xml", sitemap(arts, pages))
+    write("/news-sitemap.xml", news_sitemap(arts))
+    write("/author/jafar.html", author_page(pages, arts))
     write("/robots.txt", robots())
     write("/feed.xml", rss(arts))
     write("/feeds/posts/default", blogger_feed(arts))
