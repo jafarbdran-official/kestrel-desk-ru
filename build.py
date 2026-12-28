@@ -483,7 +483,15 @@ SLUG_TAIL = set(("de del la el los las un una unos unas que y e o u con por para
 
 
 def slug_problems(arts):
-    """Slugs a new article must not ship with: too short, all digits, auto-generated, or cut on a word."""
+    """Slugs a new article must not ship with: too short, all digits, auto-generated, or cut on a word.
+
+    A migrated archive article is exempt: its slug is the old Blogger path, which the
+    stub for that URL already uses, and renaming it would break a published link.
+    """
+    archive_paths = set()
+    ap = os.path.join(CONTENT, "urlmap.json")
+    if os.path.exists(ap):
+        archive_paths = {e["path"] for e in json.load(open(ap, encoding="utf-8")) if e.get("path")}
     baseline = set()
     bp = os.path.join(CONTENT, "slug-baseline.json")
     if os.path.exists(bp):
@@ -492,6 +500,9 @@ def slug_problems(arts):
     for a in arts:
         slug = a["slug"]
         if slug in baseline:
+            continue
+        # an archive article keeps the old Blogger slug: its path is already in urlmap.json
+        if article_path(a) in archive_paths:
             continue
         tail = slug.split("-")[-1].lower()
         if len(slug) <= 3 or slug.isdigit():
