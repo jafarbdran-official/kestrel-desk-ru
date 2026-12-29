@@ -661,7 +661,7 @@ def sitemap(arts, pages):
 def robots():
     if NOINDEX:
         return "User-agent: *\nDisallow: /\n"
-    return ("User-agent: *\nAllow: /\n\nSitemap: %s/sitemap.xml\nSitemap: %s/news-sitemap.xml\n" % (ORIGIN, ORIGIN))
+    return ("User-agent: *\nAllow: /\nDisallow: /admin/\n\nSitemap: %s/sitemap.xml\nSitemap: %s/news-sitemap.xml\n" % (ORIGIN, ORIGIN))
 
 
 def rss(arts):
