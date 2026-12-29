@@ -311,6 +311,9 @@ async function deleteArticle(){
     currentSha = null;
     el("del").classList.add("hidden");
     await loadList();
+    // the contents API can still list the file for a moment after the delete
+    for (const li of [...el("list").children]) if (li.textContent.trim().startsWith(slug)) li.remove();
+    el("count").textContent = el("list").children.length + " مقال";
     el("listMsg").className = "msg ok";
     el("listMsg").textContent = "تم حذف «" + title + "» وصورته ✅ — الموقع بيتحدّث خلال دقيقة إلى دقيقتين.";
   } catch(e){
