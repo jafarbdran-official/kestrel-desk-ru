@@ -257,7 +257,7 @@ async function publish(){
   if (!d.title || !d.date || !d.slug || !d.body){ msg.className = "msg err"; msg.textContent = "ناقص: العنوان والتاريخ والرابط والنص مطلوبة."; return; }
   if (!/^[a-z0-9-]+$/.test(d.slug)){ msg.className = "msg err"; msg.textContent = "الرابط لازم حروف إنجليزية صغيرة وأرقام وشرطات بس."; return; }
   const plain = d.body.replace(/<[^>]+>/g, "").replace(/\s+/g, " ").trim();
-  if (plain.length < 800){ msg.className = "msg err"; msg.textContent = "النص قصير: لازم ٨٠٠ حرف على الأقل حتى يُنشر (الحالي " + plain.length + ")."; return; }
+  if (plain.length < 850){ msg.className = "msg err"; msg.textContent = "النص قصير: لازم ٨٥٠ حرف على الأقل حتى يُنشر (الحالي " + plain.length + ")."; return; }
   el("publish").disabled = true; msg.className = "msg"; msg.textContent = "عم ينشر…";
   try{
     d.cover = await uploadCover(d.slug);
