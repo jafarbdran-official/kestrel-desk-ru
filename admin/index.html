@@ -21,6 +21,8 @@ textarea{min-height:320px;resize:vertical;line-height:1.8}
 button{cursor:pointer;border-radius:10px;border:1px solid var(--line);background:#16304a;color:var(--fg);padding:10px 16px}
 button.primary{background:linear-gradient(180deg,#e0bd45,var(--gold));color:#08182B;font-weight:800;border-color:var(--gold)}
 button.ghost{background:transparent}
+button.danger{background:#7f1d1d;border-color:#b91c1c;color:#fff;font-weight:800}
+button.danger:disabled{opacity:.6}
 button:disabled{opacity:.5;cursor:default}
 .row{display:flex;gap:10px;flex-wrap:wrap}
 .row>*{flex:1 1 200px}
@@ -61,6 +63,7 @@ ul.list a:hover{color:var(--gold)}
   </div>
   <div class="card">
     <div class="small" id="count"></div>
+    <div class="msg" id="listMsg"></div>
     <ul class="list" id="list"></ul>
   </div>
 </section>
@@ -94,6 +97,7 @@ ul.list a:hover{color:var(--gold)}
     <div class="row" style="margin-top:14px">
       <button class="primary" id="publish">انشر</button>
       <button class="ghost" id="cancel">رجوع</button>
+      <button class="danger hidden" id="del">حذف المقال</button>
     </div>
     <div class="msg" id="editMsg"></div>
   </div>
@@ -177,6 +181,7 @@ let currentSha = null;
 
 async function loadList(){
   el("count").textContent = "…";
+  if (el("listMsg")) { el("listMsg").textContent = ""; }
   const items = await gh("contents/content/articles?ref=" + BRANCH);
   const files = items.filter((f) => f.name.endsWith(".md")).sort((a,b) => a.name.localeCompare(b.name));
   el("count").textContent = files.length + " مقال";
@@ -210,6 +215,8 @@ async function openArticle(path, sha){
     currentSha = data.sha;
     el("editMsg").textContent = "";
     el("publish").textContent = "انشر التعديل";
+    el("del").classList.remove("hidden");
+    el("del").classList.remove("hidden");
     show("edit");
     el("editor").dataset.cover = fm.cover || "";
   } catch(e){ alert("تعذّر فتح المقال: " + e.message); }
@@ -225,6 +232,7 @@ function newArticle(){
   el("editMsg").textContent = "";
   el("publish").textContent = "انشر";
   el("editor").dataset.cover = "";
+  el("del").classList.add("hidden");
   show("edit");
 }
 
@@ -257,7 +265,7 @@ async function publish(){
   if (!d.title || !d.date || !d.slug || !d.body){ msg.className = "msg err"; msg.textContent = "ناقص: العنوان والتاريخ والرابط والنص مطلوبة."; return; }
   if (!/^[a-z0-9-]+$/.test(d.slug)){ msg.className = "msg err"; msg.textContent = "الرابط لازم حروف إنجليزية صغيرة وأرقام وشرطات بس."; return; }
   const plain = d.body.replace(/<[^>]+>/g, "").replace(/\s+/g, " ").trim();
-  if (plain.length < 850){ msg.className = "msg err"; msg.textContent = "النص قصير: لازم ٨٥٠ حرف على الأقل حتى يُنشر (الحالي " + plain.length + ")."; return; }
+  if (plain.length < 850){ msg.className = "msg err"; msg.textContent = "المقال قصير كتير — المتن لازم ٨٥٠ حرف على الأقل حتى ينزل على الموقع. عندك حاليًا " + plain.length + " حرف. زيد فقرة أو فقرتين وارجع انشر."; return; }
   el("publish").disabled = true; msg.className = "msg"; msg.textContent = "عم ينشر…";
   try{
     d.cover = await uploadCover(d.slug);
@@ -278,6 +286,40 @@ async function publish(){
   }
   el("publish").disabled = false;
 }
+
+async function deleteArticle(){
+  const msg = el("editMsg");
+  const slug = el("slug").value.trim();
+  if (!currentSha || !slug){ msg.className = "msg err"; msg.textContent = "ما في مقال محفوظ لحذفه."; return; }
+  const title = el("title").value.trim() || slug;
+  if (!confirm("حذف «" + title + "» نهائيًا؟\n\nبيُحذف المقال وصورة غلافه من الموقع، وما في رجعة.")) return;
+  const typed = prompt("تأكيد أخير: اكتب رابط المقال بالضبط\n(" + slug + ")\nوبعدها اضغط موافق.");
+  if (typed === null) return;
+  if (typed.trim() !== slug){ msg.className = "msg err"; msg.textContent = "الرابط ما تطابق، ما انحذف شي."; return; }
+  el("del").disabled = true; msg.className = "msg"; msg.textContent = "عم نحذف…";
+  try{
+    await gh("contents/content/articles/" + slug + ".md", { method: "DELETE", body: JSON.stringify({
+      message: "delete: " + slug, branch: BRANCH, sha: currentSha }) });
+    const cover = (el("editor").dataset.cover || "").replace(/^\//, "");
+    if (cover){
+      try{
+        const cur = await gh("contents/" + cover + "?ref=" + BRANCH);
+        await gh("contents/" + cover, { method: "DELETE", body: JSON.stringify({
+          message: "delete cover: " + slug, branch: BRANCH, sha: cur.sha }) });
+      } catch(e){}
+    }
+    currentSha = null;
+    el("del").classList.add("hidden");
+    await loadList();
+    el("listMsg").className = "msg ok";
+    el("listMsg").textContent = "تم حذف «" + title + "» وصورته ✅ — الموقع بيتحدّث خلال دقيقة إلى دقيقتين.";
+  } catch(e){
+    msg.className = "msg err"; msg.textContent = "فشل الحذف: " + e.message;
+  }
+  el("del").disabled = false;
+}
+
+el("del").onclick = deleteArticle;
 
 el("saveToken").onclick = async () => {
   const t = el("token").value.trim();
