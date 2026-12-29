@@ -216,7 +216,6 @@ async function openArticle(path, sha){
     el("editMsg").textContent = "";
     el("publish").textContent = "انشر التعديل";
     el("del").classList.remove("hidden");
-    el("del").classList.remove("hidden");
     show("edit");
     el("editor").dataset.cover = fm.cover || "";
   } catch(e){ alert("تعذّر فتح المقال: " + e.message); }
@@ -281,6 +280,7 @@ async function publish(){
     msg.className = "msg ok";
     msg.innerHTML = "تم النشر ✅ — الموقع بيتحدّث خلال دقيقة إلى دقيقتين.<br><a style='color:var(--gold)' target='_blank' rel='noopener' href='" + SITE + "/" + y + "/" + m + "/" + d.slug + ".html'>" + SITE + "/" + y + "/" + m + "/" + d.slug + ".html</a>";
     el("publish").textContent = "انشر التعديل";
+    el("del").classList.remove("hidden");
   } catch(e){
     msg.className = "msg err"; msg.textContent = "فشل النشر: " + e.message;
   }
