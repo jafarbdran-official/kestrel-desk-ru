@@ -318,7 +318,8 @@ img{max-width:100%;height:auto}
 .row-txt{min-width:0;flex:1 1 auto}
 .row-txt h4{margin:6px 0 4px}
 @media (max-width:720px){
-  .scrollx{flex-wrap:wrap;overflow:visible;row-gap:6px;padding-block:8px}
+  .scrollx{flex-wrap:nowrap;overflow-x:auto;overflow-y:hidden;row-gap:0;padding-block:8px;-webkit-overflow-scrolling:touch}
+  .scrollx .pill{flex:0 0 auto}
   .pill{font-size:12.5px;padding:5px 11px}
   .row-thumb{flex:0 0 96px;width:96px;height:60px}
   .row h4{font-size:14.5px;line-height:1.4}
