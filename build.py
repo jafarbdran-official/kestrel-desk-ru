@@ -378,7 +378,7 @@ def article_page(a, arts):
         "datePublished": a["date"] + "T00:00:00+03:00", "dateModified": (a.get("updated") or a["date"]) + "T00:00:00+03:00",
         "inLanguage": LANG, "mainEntityOfPage": ORIGIN + href,
         "image": [ORIGIN + a.get("cover", "")],
-        "author": {"@type": "Person", "name": SITE["author"], "url": "https://www.jafarbdran.com/"},
+        "author": {"@type": "Person", "name": SITE["author"], "description": CFG.get("person_desc", ""), "url": "https://www.jafarbdran.com/"},
         "publisher": {"@type": "NewsMediaOrganization", "name": SITE["name"] + " | " + SITE["tagline"],
                       "url": ORIGIN + "/", "sameAs": SAME_AS,
                       "logo": {"@type": "ImageObject", "url": ORIGIN + "/assets/logo.png", "width": 512, "height": 512}},
@@ -603,7 +603,7 @@ def author_page(pages, arts):
             about = p
     bio = md_body(about["body"]) if about else ""
     person = {"@context": "https://schema.org", "@type": "Person", "name": SITE["author"],
-              "url": ORIGIN + "/author/jafar.html", "jobTitle": SITE["tagline"],
+              "url": ORIGIN + "/author/jafar.html", "description": CFG.get("person_desc", ""), "jobTitle": SITE["tagline"],
               "worksFor": {"@type": "Organization", "name": SITE["name"], "url": ORIGIN + "/"},
               "sameAs": ["https://www.jafarbdran.com/"]}
     items = "".join('<li><a href="%s">%s</a><div class="meta"><time datetime="%s">%s</time></div></li>'
