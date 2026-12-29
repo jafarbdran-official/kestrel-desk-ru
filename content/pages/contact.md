@@ -15,7 +15,7 @@ summary: "Официальные адреса для переписки."
 
 <h2>Исправления</h2>
 
-Пришлите ссылку на материал и описание ошибки на <a href="mailto:contact@jafarbdran.com">contact@jafarbdran.com</a>; запросы рассматриваются по [редакционной политике](/p/editorial-policy.html).
+Пришлите ссылку на материал и описание ошибки на [contact@jafarbdran.com](mailto:contact@jafarbdran.com); запросы рассматриваются по [редакционной политике](/p/editorial-policy.html).
 
 <h2>Официальный сайт</h2>
 
