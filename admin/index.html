@@ -3,10 +3,297 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>لوحة التحكم | جعفر بدران</title>
-<meta name="robots" content="noindex">
+<meta name="robots" content="noindex,nofollow">
+<title>لوحة النشر | جعفر بدران</title>
+<style>
+:root{--navy:#0B1A2C;--navy2:#12263c;--gold:#c9a227;--fg:#e9eef5;--muted:#93a4b8;--line:#22374f;--ok:#3fb950;--err:#f85149}
+*{box-sizing:border-box}
+body{margin:0;background:var(--navy);color:var(--fg);font-family:system-ui,-apple-system,"Segoe UI",Tahoma,sans-serif;line-height:1.6}
+header{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 18px;border-bottom:1px solid var(--line);background:var(--navy2)}
+header h1{font-size:17px;margin:0;font-weight:800}
+header .tag{color:var(--gold);font-size:12px}
+main{max-width:920px;margin:0 auto;padding:18px}
+.card{background:var(--navy2);border:1px solid var(--line);border-radius:14px;padding:16px;margin-bottom:14px}
+label{display:block;font-size:13px;color:var(--muted);margin:10px 0 4px}
+input,select,textarea,button{font:inherit}
+input,select,textarea{width:100%;padding:10px 12px;border-radius:10px;border:1px solid var(--line);background:#0e2033;color:var(--fg)}
+textarea{min-height:320px;resize:vertical;line-height:1.8}
+button{cursor:pointer;border-radius:10px;border:1px solid var(--line);background:#16304a;color:var(--fg);padding:10px 16px}
+button.primary{background:linear-gradient(180deg,#e0bd45,var(--gold));color:#08182B;font-weight:800;border-color:var(--gold)}
+button.ghost{background:transparent}
+button:disabled{opacity:.5;cursor:default}
+.row{display:flex;gap:10px;flex-wrap:wrap}
+.row>*{flex:1 1 200px}
+.hint{font-size:12px;color:var(--muted);margin-top:4px}
+.msg{margin-top:10px;font-size:14px}
+.msg.ok{color:var(--ok)}.msg.err{color:var(--err)}
+ul.list{list-style:none;padding:0;margin:0}
+ul.list li{display:flex;gap:10px;align-items:center;justify-content:space-between;padding:9px 0;border-bottom:1px solid var(--line)}
+ul.list li:last-child{border-bottom:0}
+ul.list a{color:var(--fg);text-decoration:none;font-size:14px}
+ul.list a:hover{color:var(--gold)}
+.small{font-size:12px;color:var(--muted)}
+.hidden{display:none!important}
+</style>
 </head>
 <body>
-<script src="https://unpkg.com/decap-cms@^3.19.0/dist/decap-cms.js"></script>
+<header>
+  <div><h1>لوحة النشر</h1><div class="tag">النسخة العربية — news.jafarbdran.com</div></div>
+  <button class="ghost" id="logout" style="display:none">تسجيل الخروج</button>
+</header>
+<main>
+
+<section id="setup" class="card">
+  <h2 style="margin-top:0;font-size:16px">الربط بجيت هَب</h2>
+  <p class="small">الصق مفتاح الوصول (fine-grained token) اللي وصلك. المفتاح بينحفظ بمتصفحك بس، وما بينرسل لأي مكان غير api.github.com.</p>
+  <label for="token">مفتاح الوصول</label>
+  <input id="token" type="password" placeholder="github_pat_..." autocomplete="off">
+  <div class="row" style="margin-top:12px"><button class="primary" id="saveToken">حفظ وتجربة الاتصال</button></div>
+  <div class="msg" id="setupMsg"></div>
+</section>
+
+<section id="listScreen" class="hidden">
+  <div class="card">
+    <div class="row">
+      <button class="primary" id="newBtn">+ مقال جديد</button>
+      <input id="search" placeholder="ابحث بالعنوان أو الرابط…" style="flex:2 1 260px">
+    </div>
+  </div>
+  <div class="card">
+    <div class="small" id="count"></div>
+    <ul class="list" id="list"></ul>
+  </div>
+</section>
+
+<section id="editor" class="hidden">
+  <div class="card">
+    <div class="row">
+      <div><label for="title">العنوان</label><input id="title" placeholder="عنوان الخبر"></div>
+      <div style="flex:0 1 170px"><label for="date">التاريخ</label><input id="date" type="date"></div>
+    </div>
+    <div class="row">
+      <div><label for="category">القسم</label>
+        <select id="category">
+          <option>أخبار تقنية</option><option>تسريبات البيانات</option><option>هجمات الفدية</option>
+          <option>أمن الشركات</option><option>الخصوصية</option><option>ثغرات وبرمجيات</option>
+          <option>الأجهزة</option><option>مقالات</option><option>أبحاث</option>
+        </select>
+      </div>
+      <div><label for="slug">الرابط (بالإنجليزية، بدون مسافات)</label><input id="slug" placeholder="kfc-japan-breach-prepaid-card-pins">
+        <div class="hint">هذا الجزء بيطلع بالرابط النهائي: /2026/12/<b>slug</b>.html</div></div>
+    </div>
+    <label for="summary">الملخّص (بيظهر بالقوائم وبنائج البحث)</label>
+    <textarea id="summary" style="min-height:90px"></textarea>
+    <div class="row">
+      <div><label for="tags">الكلمات المفتاحية (فاصلة بين كل وحدة)</label><input id="tags" placeholder="KFC, اليابان, تسريب بيانات"></div>
+      <div><label for="cover">صورة الغلاف</label><input id="cover" type="file" accept="image/webp,image/jpeg,image/png">
+        <div class="hint" id="coverInfo">إذا ما رفعت صورة، بنستخدم صورة القسم الافتراضية.</div></div>
+    </div>
+    <label for="body">النص</label>
+    <textarea id="body" placeholder="اكتب المقال هنا. سطر فارغ بين الفقرات، و### للعناوين الفرعية."></textarea>
+    <div class="row" style="margin-top:14px">
+      <button class="primary" id="publish">انشر</button>
+      <button class="ghost" id="cancel">رجوع</button>
+    </div>
+    <div class="msg" id="editMsg"></div>
+  </div>
+</section>
+
+</main>
+<script>
+const OWNER = "jafarbdran-official";
+const REPO = "kestrel-desk-ru";
+const BRANCH = "main";
+const SITE = "https://ru-news.jafarbdran.com";
+const KEY = "jb_panel_token";
+const el = (id) => document.getElementById(id);
+
+function b64enc(str){
+  const bytes = new TextEncoder().encode(str);
+  let bin = "";
+  for (const b of bytes) bin += String.fromCharCode(b);
+  return btoa(bin);
+}
+function b64dec(s){
+  const bin = atob(String(s).replace(/\s/g,""));
+  const bytes = Uint8Array.from(bin, (c) => c.charCodeAt(0));
+  return new TextDecoder().decode(bytes);
+}
+function token(){ return localStorage.getItem(KEY) || ""; }
+
+async function gh(path, opts = {}){
+  const res = await fetch("https://api.github.com/repos/" + OWNER + "/" + REPO + "/" + path, {
+    ...opts,
+    headers: {
+      "Authorization": "Bearer " + token(),
+      "Accept": "application/vnd.github+json",
+      "Content-Type": "application/json"
+    }
+  });
+  if (!res.ok){
+    let msg = res.status + " " + res.statusText;
+    try { const j = await res.json(); if (j.message) msg += " — " + j.message; } catch(e){}
+    throw new Error(msg);
+  }
+  return res.status === 204 ? null : res.json();
+}
+
+function show(which){
+  el("setup").classList.toggle("hidden", which !== "setup");
+  el("listScreen").classList.toggle("hidden", which !== "list");
+  el("editor").classList.toggle("hidden", which !== "edit");
+  el("logout").style.display = which === "setup" ? "none" : "";
+}
+
+function parseFile(text){
+  const m = text.match(/^---\n([\s\S]*?)\n---\n?([\s\S]*)$/);
+  const fm = {}, body = m ? m[2] : text;
+  if (m) for (const line of m[1].split("\n")){
+    const i = line.indexOf(":");
+    if (i < 0) continue;
+    const k = line.slice(0, i).trim();
+    let v = line.slice(i + 1).trim();
+    if (v.startsWith("[") || v.startsWith('"')) { try { v = JSON.parse(v.replace(/^'(.*)'$/, '"$1"')); } catch(e){ v = v.replace(/^"|"$/g,""); } }
+    fm[k] = v;
+  }
+  return { fm, body: body.replace(/^\n+/, "") };
+}
+
+function buildFile(d){
+  const q = (s) => '"' + String(s || "").replace(/\\/g,"\\\\").replace(/"/g,'\\"') + '"';
+  const tags = d.tags.map((t) => q(t)).join(", ");
+  return ["---",
+    "title: " + q(d.title),
+    "date: " + q(d.date),
+    "category: " + q(d.category),
+    "slug: " + q(d.slug),
+    "summary: " + q(d.summary),
+    "cover: " + q(d.cover),
+    "tags: [" + tags + "]",
+    "---", "", d.body.trim(), ""].join("\n");
+}
+
+let currentSha = null;
+
+async function loadList(){
+  el("count").textContent = "…";
+  const items = await gh("contents/content/articles?ref=" + BRANCH);
+  const files = items.filter((f) => f.name.endsWith(".md")).sort((a,b) => a.name.localeCompare(b.name));
+  el("count").textContent = files.length + " مقال";
+  const box = el("list");
+  box.innerHTML = "";
+  for (const f of files.slice(0, 400)){
+    const li = document.createElement("li");
+    const a = document.createElement("a");
+    a.href = "#"; a.textContent = f.name.replace(/\.md$/, "");
+    a.onclick = (e) => { e.preventDefault(); openArticle(f.path, f.sha); };
+    const meta = document.createElement("span");
+    meta.className = "small"; meta.textContent = Math.round(f.size/1024) + " KB";
+    li.append(a, meta); box.append(li);
+  }
+  show("list");
+}
+
+async function openArticle(path, sha){
+  try{
+    const data = await gh("contents/" + path + "?ref=" + BRANCH);
+    const { fm, body } = parseFile(b64dec(data.content));
+    el("title").value = fm.title || "";
+    el("date").value = (fm.date || "").slice(0,10);
+    el("category").value = fm.category || "أخبار تقنية";
+    el("slug").value = fm.slug || "";
+    el("summary").value = fm.summary || "";
+    el("tags").value = Array.isArray(fm.tags) ? fm.tags.join(", ") : (fm.tags || "");
+    el("coverInfo").textContent = fm.cover ? "الغلاف الحالي: " + fm.cover : "ما في غلاف محدد";
+    el("body").value = body;
+    el("cover").value = "";
+    currentSha = data.sha;
+    el("editMsg").textContent = "";
+    el("publish").textContent = "انشر التعديل";
+    show("edit");
+    el("editor").dataset.cover = fm.cover || "";
+  } catch(e){ alert("تعذّر فتح المقال: " + e.message); }
+}
+
+function newArticle(){
+  currentSha = null;
+  for (const id of ["title","slug","summary","tags","body"]) el(id).value = "";
+  el("date").value = new Date().toISOString().slice(0,10);
+  el("category").value = "أخبار تقنية";
+  el("cover").value = "";
+  el("coverInfo").textContent = "إذا ما رفعت صورة، بنستخدم صورة القسم الافتراضية.";
+  el("editMsg").textContent = "";
+  el("publish").textContent = "انشر";
+  el("editor").dataset.cover = "";
+  show("edit");
+}
+
+async function uploadCover(slug){
+  const file = el("cover").files[0];
+  if (!file) return el("editor").dataset.cover || "";
+  const ext = (file.name.split(".").pop() || "webp").toLowerCase();
+  const path = "assets/covers/" + slug + "." + ext;
+  const buf = new Uint8Array(await file.arrayBuffer());
+  let bin = ""; for (const b of buf) bin += String.fromCharCode(b);
+  let sha = null;
+  try { const cur = await gh("contents/" + path + "?ref=" + BRANCH); sha = cur.sha; } catch(e){}
+  await gh("contents/" + path, { method: "PUT", body: JSON.stringify({
+    message: "cover: " + slug, content: btoa(bin), branch: BRANCH, ...(sha ? { sha } : {})
+  })});
+  return "/" + path;
+}
+
+async function publish(){
+  const d = {
+    title: el("title").value.trim(),
+    date: el("date").value,
+    category: el("category").value,
+    slug: el("slug").value.trim(),
+    summary: el("summary").value.trim(),
+    tags: el("tags").value.split(",").map((s) => s.trim()).filter(Boolean),
+    body: el("body").value
+  };
+  const msg = el("editMsg");
+  if (!d.title || !d.date || !d.slug || !d.body){ msg.className = "msg err"; msg.textContent = "ناقص: العنوان والتاريخ والرابط والنص مطلوبة."; return; }
+  if (!/^[a-z0-9-]+$/.test(d.slug)){ msg.className = "msg err"; msg.textContent = "الرابط لازم حروف إنجليزية صغيرة وأرقام وشرطات بس."; return; }
+  el("publish").disabled = true; msg.className = "msg"; msg.textContent = "عم ينشر…";
+  try{
+    d.cover = await uploadCover(d.slug);
+    if (!d.cover) delete d.cover;
+    const path = "content/articles/" + d.slug + ".md";
+    let sha = currentSha;
+    if (!sha){ try { const cur = await gh("contents/" + path + "?ref=" + BRANCH); sha = cur.sha; } catch(e){} }
+    const res = await gh("contents/" + path, { method: "PUT", body: JSON.stringify({
+      message: "article: " + d.title, content: b64enc(buildFile(d)), branch: BRANCH, ...(sha ? { sha } : {})
+    })});
+    currentSha = res.content.sha;
+    const y = d.date.slice(0,4), m = d.date.slice(5,7);
+    msg.className = "msg ok";
+    msg.innerHTML = "تم النشر ✅ — الموقع بيتحدّث خلال دقيقة إلى دقيقتين.<br><a style='color:var(--gold)' target='_blank' rel='noopener' href='" + SITE + "/" + y + "/" + m + "/" + d.slug + ".html'>" + SITE + "/" + y + "/" + m + "/" + d.slug + ".html</a>";
+    el("publish").textContent = "انشر التعديل";
+  } catch(e){
+    msg.className = "msg err"; msg.textContent = "فشل النشر: " + e.message;
+  }
+  el("publish").disabled = false;
+}
+
+el("saveToken").onclick = async () => {
+  const t = el("token").value.trim();
+  if (!t){ el("setupMsg").className = "msg err"; el("setupMsg").textContent = "الصق المفتاح أولاً."; return; }
+  localStorage.setItem(KEY, t);
+  el("setupMsg").className = "msg"; el("setupMsg").textContent = "عم نجرّب الاتصال…";
+  try{ await loadList(); el("setupMsg").textContent = ""; }
+  catch(e){ localStorage.removeItem(KEY); el("setupMsg").className = "msg err"; el("setupMsg").textContent = "المفتاح ما اشتغل: " + e.message; }
+};
+el("newBtn").onclick = newArticle;
+el("cancel").onclick = () => { show("list"); };
+el("publish").onclick = publish;
+el("logout").onclick = () => { localStorage.removeItem(KEY); el("token").value = ""; show("setup"); };
+el("search").oninput = (e) => {
+  const q = e.target.value.toLowerCase();
+  for (const li of el("list").children) li.style.display = li.textContent.toLowerCase().includes(q) ? "" : "none";
+};
+if (token()){ loadList().catch(() => show("setup")); } else { show("setup"); }
+</script>
 </body>
 </html>
