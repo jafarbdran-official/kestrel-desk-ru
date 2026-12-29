@@ -788,10 +788,17 @@ def main():
     assert_no_production_notes(arts)
     # a stale cross-language index would silently drop hreflang: catch it here
     if LANGINDEX:
-        stale = [article_path(a) for a in arts if article_path(a) not in LANGINDEX["served"].get(LANG, {})]
+        stale = [a for a in arts if article_path(a) not in LANGINDEX["served"].get(LANG, {})]
         if stale:
-            raise SystemExit("BUILD FAILED: %d article(s) are missing from content/langindex.json (%s), "
-                             "regenerate it before pushing: %s" % (len(stale), LANG, ", ".join(stale[:3])))
+            # an article published straight from /admin/ is not in the index yet: register it
+            # here as a single-language group instead of failing the whole build, and say so.
+            for a in stale:
+                p = article_path(a)
+                LANGINDEX["served"].setdefault(LANG, {})[p] = a["date"]
+                LANGINDEX.setdefault("groups", []).append({"key": a["slug"], "paths": {LANG: p}})
+            print("WARNING: %d article(s) were missing from content/langindex.json (%s); registered as "
+                  "single-language groups for this build. Regenerate the index for cross-language links: %s"
+                  % (len(stale), LANG, ", ".join(article_path(a) for a in stale[:3])))
     for slug, why in slug_problems(arts):
         print("BUILD FAILED: slug %r: %s" % (slug, why))
         raise SystemExit(1)
