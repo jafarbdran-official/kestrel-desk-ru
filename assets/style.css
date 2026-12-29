@@ -143,8 +143,7 @@ body.day .brand-logo{filter:none}
 .icon-btn{width:36px;height:36px;display:grid;place-items:center;border-radius:10px;
   border:1px solid var(--line);background:var(--panel);color:var(--fg-2);cursor:pointer;transition:.2s}
 .icon-btn:hover{color:var(--gold);border-color:var(--gold-dim);background:var(--panel-2)}
-.menu-btn{display:none;flex-direction:column;gap:4px;justify-self:start}
-.menu-btn span{display:block;width:17px;height:2px;background:currentColor;border-radius:2px}
+.menu-btn{display:none;justify-self:start}
 
 /* sections nav */
 .sections{border-top:1px solid rgba(201,162,39,.10)}
@@ -281,7 +280,7 @@ main{padding-block:26px 60px}
 }
 @media (max-width:720px){
   .bar{grid-template-columns:auto 1fr auto;padding-block:8px}
-  .menu-btn{display:flex}
+  .menu-btn{display:grid}
   .langs{display:none}
   .topbar.open .langs{display:flex;grid-column:1/-1;justify-content:center;padding-bottom:8px}
   .brand{justify-self:start;margin-inline-start:6px}

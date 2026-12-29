@@ -210,8 +210,12 @@ def head(title, desc, path, canonical=None, extra="", robots=None, date=None, no
 %s
 <link rel="canonical" href="%s">
 %s
-<link rel="icon" href="/assets/logo.png" type="image/png">
-<link rel="apple-touch-icon" href="/assets/logo.png">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="48x48" href="/favicon-48.png">
+<link rel="icon" type="image/png" sizes="96x96" href="/favicon-96.png">
+<link rel="icon" type="image/png" sizes="192x192" href="/favicon-192.png">
+<link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+<link rel="manifest" href="/site.webmanifest">
 <link rel="alternate" type="application/rss+xml" title="%s" href="/feed.xml">
 <meta property="og:site_name" content="%s">
 <meta property="og:title" content="%s">
@@ -238,7 +242,7 @@ def header(active=""):
     )
     return """<header class="topbar">
   <div class="wrap bar">
-    <button class="icon-btn menu-btn" id="menuBtn" aria-label="%s" aria-expanded="false"><span></span><span></span><span></span></button>
+    <button class="icon-btn menu-btn" id="menuBtn" aria-label="%s" aria-expanded="false"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M3.2 12h17.6"/><path d="M12 3c2.5 2.4 3.9 5.6 3.9 9s-1.4 6.6-3.9 9c-2.5-2.4-3.9-5.6-3.9-9s1.4-6.6 3.9-9z"/></svg></button>
     <div class="langs">%s</div>
     <a class="brand" href="/">
       <img class="brand-logo logo-night" src="/assets/logo-dark.svg" alt="%s" height="42">
@@ -753,6 +757,23 @@ def assert_no_production_notes(arts):
         raise SystemExit(1)
 
 
+def llms_txt(arts, pages):
+    """A plain-text map of the site for AI crawlers."""
+    lines = ["# %s" % SITE["name"], "", "> %s" % SITE["desc"], ""]
+    lines += ["## Pages", ""]
+    for p in pages:
+        lines.append("- [%s](%s/p/%s.html)" % (p.get("title", p["slug"]), ORIGIN, p["slug"]))
+    lines += ["", "## Sections", ""]
+    for c in NAV:
+        lines.append("- [%s](%s)" % (c, ORIGIN + section_url(c)))
+    lines += ["", "## Latest articles", ""]
+    for a in arts[:40]:
+        lines.append("- [%s](%s) — %s" % (a["title"], ORIGIN + article_path(a), a["date"]))
+    lines += ["", "## Feeds", "", "- RSS: %s/feed.xml" % ORIGIN,
+              "- Sitemap: %s/sitemap.xml" % ORIGIN, ""]
+    return "\n".join(lines)
+
+
 def main():
     if os.path.isdir(OUT):
         shutil.rmtree(OUT)
@@ -820,6 +841,19 @@ def main():
     write("/assets/search.json", search_index(arts))
     write("/CNAME", ORIGIN.replace("https://", "").strip("/") + "\n")
 
+    for _f in ("favicon.ico", "favicon-48.png", "favicon-96.png", "favicon-192.png",
+               "favicon-512.png", "apple-touch-icon.png"):
+        _s = os.path.join(ROOT, "assets", "icons", _f)
+        if os.path.exists(_s):
+            shutil.copy2(_s, os.path.join(OUT, _f))
+    write("/site.webmanifest", json.dumps({
+        "name": SITE["name"], "short_name": SITE["name"], "description": SITE["desc"],
+        "start_url": "/", "display": "standalone",
+        "background_color": "#0B1A2C", "theme_color": "#0B1A2C",
+        "icons": [{"src": "/favicon-192.png", "sizes": "192x192", "type": "image/png"},
+                  {"src": "/favicon-512.png", "sizes": "512x512", "type": "image/png"}],
+    }, ensure_ascii=False, indent=2))
+    write("/llms.txt", llms_txt(arts, pages))
     src = os.path.join(ROOT, "assets")
     for dirpath, _dirs, files in os.walk(src):
         rel = os.path.relpath(dirpath, src)
