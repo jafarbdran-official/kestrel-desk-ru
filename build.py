@@ -150,6 +150,7 @@ def md_body(text):
         else:
             para = esc(re.sub(r"\s*\n\s*", " ", b))
             para = re.sub(r"\*\*(.+?)\*\*", r"<strong>\1</strong>", para)
+            para = re.sub(r"\[([^\]]+)\]\(([^)\s]+)\)", r'<a href="\2">\1</a>', para)  # md_link
             out.append("<p>%s</p>" % para)
     return "\n".join(out)
 
