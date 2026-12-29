@@ -838,7 +838,7 @@ def main():
     write("/news-sitemap.xml", news_sitemap(arts))
     write("/author/jafar.html", author_page(pages, arts))
     write("/robots.txt", robots())
-    write("/5338d8a1c30740a5be4e6a99a8723d2c.txt", "5338d8a1c30740a5be4e6a99a8723d2c\n")
+    write("/5338d8a1c30740a5be4e6a99a8723d2c.txt", "5338d8a1c30740a5be4e6a99a8723d2c")
     write("/feed.xml", rss(arts))
     write("/feeds/posts/default", blogger_feed(arts))
     write("/feeds/posts/default.xml", blogger_feed(arts))
