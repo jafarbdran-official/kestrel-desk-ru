@@ -60,6 +60,32 @@ except Exception:
     print("WARNING: content/langindex.json missing: hreflang falls back to self only")
 
 
+def iso_dt(v):
+    v = (v or "").strip()
+    if not v:
+        return ""
+    return v if len(v) > 10 else v + "T00:00:00+03:00"
+
+
+def iso_ms(v):
+    v = (v or "").strip()
+    if not v:
+        return ""
+    base = v if len(v) > 10 else v + "T00:00:00+03:00"
+    if "." not in base:
+        base = base.replace("+03:00", ".000+03:00")
+    return base
+
+
+def rfc822(v):
+    v = (v or "").strip()
+    try:
+        dt = datetime.datetime.fromisoformat(v if len(v) > 10 else v + "T00:00:00+03:00")
+        return dt.strftime("%a, %d %b %Y %H:%M:%S %z")
+    except Exception:
+        return v
+
+
 def alternates(path, date=None):
     """Alternate-language links for one page, from the index, never from its slug."""
     self_base = next(b for c, _l, b in LANGS if c == LANG)
@@ -379,7 +405,7 @@ def article_page(a, arts):
     schema = {
         "@context": "https://schema.org", "@type": "NewsArticle",
         "headline": a["title"], "description": a.get("summary", ""),
-        "datePublished": a["date"] + "T00:00:00+03:00", "dateModified": (a.get("updated") or a["date"]) + "T00:00:00+03:00",
+        "datePublished": iso_dt(a["date"]), "dateModified": iso_dt(a.get("updated") or a["date"]),
         "inLanguage": LANG, "mainEntityOfPage": ORIGIN + href,
         "image": [ORIGIN + a.get("cover", "")],
         "author": {"@type": "Person", "name": SITE["author"], "description": CFG.get("person_desc", ""), "url": "https://www.jafarbdran.com/"},
@@ -425,12 +451,12 @@ def article_page(a, arts):
               esc(T["share"]), esc(T["copy"]), quote(ORIGIN + href, safe=""), quote(ORIGIN + href + " " + a["title"], safe=""),
               esc(T["related"]), rel_html)
     dup = a.get("canonical")
-    stamp = (a.get("updated") or a["date"]) + "T00:00:00+03:00"
-    extra = ('<meta property="article:published_time" content="%sT00:00:00+03:00">\n'
+    stamp = iso_dt(a.get("updated") or a["date"])
+    extra = ('<meta property="article:published_time" content="%s">\n'
              '<meta property="article:modified_time" content="%s">\n'
              '<meta property="article:author" content="%s">\n'
              '<meta property="article:section" content="%s">\n%s'
-             % (a["date"], stamp, esc(SITE["author"]), esc(a.get("category", "")), extra))
+             % (iso_dt(a["date"]), stamp, esc(SITE["author"]), esc(a.get("category", "")), extra))
     return head(a["title"] + " | " + SITE["name"], a.get("summary", ""), href,
                 canonical=(ORIGIN + dup if dup else None),
                 extra=extra, date=None if dup else a["date"],
@@ -467,8 +493,8 @@ def stub_page(entry):
     date_html = ('<div class="byline"><span class="by">%s</span><span class="dot"></span><time datetime="%s">%s</time></div>'
                  % (esc(SITE["author"]), esc(date), esc(fmt_date(date)))) if date else ""
     schema = {"@context": "https://schema.org", "@type": "NewsArticle", "headline": title,
-              "datePublished": (date + "T00:00:00+03:00") if date else None,
-              "dateModified": (date + "T00:00:00+03:00") if date else None,
+              "datePublished": (iso_dt(date) or None) if date else None,
+              "dateModified": (iso_dt(date) or None) if date else None,
               "inLanguage": LANG, "mainEntityOfPage": ORIGIN + path,
               "author": {"@type": "Person", "name": SITE["author"], "url": "https://www.jafarbdran.com/"},
               "publisher": {"@type": "NewsMediaOrganization", "name": SITE["name"] + " | " + SITE["tagline"],
@@ -590,9 +616,9 @@ def news_sitemap(arts):
     items = "".join(
         "<url><loc>%s</loc><news:news><news:publication><news:name>%s</news:name>"
         "<news:language>%s</news:language></news:publication>"
-        "<news:publication_date>%sT00:00:00+03:00</news:publication_date>"
+        "<news:publication_date>%s</news:publication_date>"
         "<news:title>%s</news:title></news:news></url>"
-        % (esc(ORIGIN + article_path(a)), esc(SITE["name"]), LANG, a["date"], esc(a["title"]))
+        % (esc(ORIGIN + article_path(a)), esc(SITE["name"]), LANG, iso_dt(a["date"]), esc(a["title"]))
         for a in recent)
     return ('<?xml version="1.0" encoding="UTF-8"?>\n'
             '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" '
@@ -677,7 +703,7 @@ def rss(arts):
   <category>%s</category>
   <description>%s</description>
   <content:encoded><![CDATA[%s]]></content:encoded>
-</item>""" % (esc(a["title"]), esc(link), esc(link), esc(a["date"]), esc(a["category"]), esc(a.get("summary", "")),
+</item>""" % (esc(a["title"]), esc(link), esc(link), esc(rfc822(a["date"])), esc(a["category"]), esc(a.get("summary", "")),
                md_body(a["body"]).replace("]]>", "]]]]><![CDATA[>")))
     return """<?xml version="1.0" encoding="UTF-8"?>
 <rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom" xmlns:content="http://purl.org/rss/1.0/modules/content/">
@@ -701,14 +727,14 @@ def blogger_feed(arts):
         link = ORIGIN + article_path(a)
         items.append("""<entry>
   <id>tag:blogger.com,1999:blog-0.post-%s</id>
-  <published>%sT00:00:00.000+03:00</published>
-  <updated>%sT00:00:00.000+03:00</updated>
+  <published>%s</published>
+  <updated>%s</updated>
   <title type="text">%s</title>
   <content type="html">%s</content>
   <link rel="alternate" type="text/html" href="%s" title="%s"/>
   <author><name>%s</name><uri>https://www.jafarbdran.com/</uri></author>
   <category scheme="http://www.blogger.com/atom/ns#" term="%s"/>
-</entry>""" % (a["slug"], a["date"], a["date"], esc(a["title"]), esc(md_body(a["body"])), esc(link), esc(a["title"]), esc(SITE["author"]), esc(a["category"])))
+</entry>""" % (a["slug"], iso_ms(a["date"]), iso_ms(a["date"]), esc(a["title"]), esc(md_body(a["body"])), esc(link), esc(a["title"]), esc(SITE["author"]), esc(a["category"])))
     return """<?xml version="1.0" encoding="UTF-8"?>
 <feed xmlns="http://www.w3.org/2005/Atom" xmlns:openSearch="http://a9.com/-/spec/opensearchrss/1.0/">
   <id>tag:blogger.com,1999:blog-0</id>
