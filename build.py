@@ -5,7 +5,7 @@
 One generator, one site.json per language site. Reads Markdown + front matter
 from content/ and writes a static site to _site/. Standard library only.
 """
-import os, re, json, html, shutil, datetime
+import os, re, json, html, shutil, datetime, urllib.request
 from urllib.parse import quote
 
 ROOT = os.path.dirname(os.path.abspath(__file__))
@@ -60,6 +60,18 @@ except Exception:
     print("WARNING: content/langindex.json missing: hreflang falls back to self only")
 
 
+AUTHOR_SAMEAS = [
+    "https://www.jafarbdran.com/",
+    "https://x.com/Jafarbdran3",
+    "https://instagram.com/jafar_bdran",
+    "https://www.facebook.com/jafarbadran4",
+    "https://www.linkedin.com/in/jafar-bader2/",
+    "https://t.me/jafarbdran",
+    "https://t.me/jbjafarbdran",
+    "https://www.crunchbase.com/person/jafar-bdran",
+]
+
+
 def iso_dt(v):
     v = (v or "").strip()
     if not v:
@@ -86,6 +98,29 @@ def rfc822(v):
         return v
 
 
+def enrich_served():
+    """Learn what the other language sites serve, so hreflang survives a stale index."""
+    if not LANGINDEX:
+        return
+    for code, _label, base in LANGS:
+        if code == LANG or code not in ENABLED_LANGS:
+            continue
+        try:
+            req = urllib.request.Request(base + "/sitemap.xml",
+                                         headers={"User-Agent": "Mozilla/5.0 (site-build)"})
+            with urllib.request.urlopen(req, timeout=10) as resp:
+                xml = resp.read().decode("utf-8", "ignore")
+        except Exception:
+            continue
+        bucket = LANGINDEX["served"].setdefault(code, {})
+        for loc in re.findall(r"<loc>([^<]+)</loc>", xml):
+            if not loc.startswith(base):
+                continue
+            p = loc[len(base):]
+            if p.endswith(".html") and p not in bucket:
+                bucket[p] = ""
+
+
 def alternates(path, date=None):
     """Alternate-language links for one page, from the index, never from its slug."""
     self_base = next(b for c, _l, b in LANGS if c == LANG)
@@ -107,13 +142,13 @@ def alternates(path, date=None):
                     if code == LANG or code not in ENABLED_LANGS:
                         continue
                     known = served.get(code, {})
-                    if path in known and (not date or known[path] == date):
+                    if path in known:
                         targets[code] = path
     for code, _label, base in LANGS:
         p = targets.get(code)
         if not p:
             continue
-        if LANGINDEX and path not in universal and not served.get(code, {}).get(p):
+        if LANGINDEX and path not in universal and p not in served.get(code, {}):
             raise SystemExit("BUILD FAILED: hreflang %s -> %s is not a path %s serves in "
                              "content/langindex.json" % (path, p, code))
         lines.append('  <link rel="alternate" hreflang="%s" href="%s%s">' % (code, base, p))
@@ -217,13 +252,19 @@ def read_time(body):
     return max(1, round(len(strip_md(body).split()) / 200))
 
 
-def head(title, desc, path, canonical=None, extra="", robots=None, date=None, no_alternates=False, og_type="website"):
+def head(title, desc, path, canonical=None, extra="", robots=None, date=None, no_alternates=False, og_type="website", image="", image_alt=""):
     canon = canonical if canonical is not None else ORIGIN + path
     alt = "" if no_alternates else alternates(path, date)
     if robots is None:
         robots = "noindex,nofollow" if NOINDEX else ""
     ogt = '<meta property="og:type" content="%s">' % og_type
-    extra = (ogt + "\n" + extra) if extra else ogt
+    tw = ('<meta name="twitter:title" content="%s">\n<meta name="twitter:description" content="%s">\n'
+          % (esc(title), esc(desc)))
+    if image:
+        tw += ('<meta property="og:image" content="%s">\n<meta property="og:image:width" content="1600">\n'
+               '<meta property="og:image:height" content="900">\n<meta property="og:image:alt" content="%s">\n'
+               '<meta name="twitter:image" content="%s">\n' % (image, esc(image_alt or title), image))
+    extra = (ogt + "\n" + tw + extra) if extra else ogt + "\n" + tw
     robots_tag = ('<meta name="robots" content="%s">' % robots) if robots else ""
     return """<!DOCTYPE html>
 <html lang="%s" dir="%s">
@@ -408,7 +449,7 @@ def article_page(a, arts):
         "datePublished": iso_dt(a["date"]), "dateModified": iso_dt(a.get("updated") or a["date"]),
         "inLanguage": LANG, "mainEntityOfPage": ORIGIN + href,
         "image": [ORIGIN + a.get("cover", "")],
-        "author": {"@type": "Person", "name": SITE["author"], "description": CFG.get("person_desc", ""), "url": "https://www.jafarbdran.com/"},
+        "author": {"@type": "Person", "name": SITE["author"], "description": CFG.get("person_desc", ""), "url": "https://www.jafarbdran.com/", "sameAs": AUTHOR_SAMEAS},
         "publisher": {"@type": "NewsMediaOrganization", "name": SITE["name"] + " | " + SITE["tagline"],
                       "url": ORIGIN + "/", "sameAs": SAME_AS,
                       "logo": {"@type": "ImageObject", "url": ORIGIN + "/assets/logo.png", "width": 512, "height": 512}},
@@ -421,9 +462,9 @@ def article_page(a, arts):
     extra = '<script type="application/ld+json">%s</script>\n<script type="application/ld+json">%s</script>' % (
         json.dumps(schema, ensure_ascii=False), json.dumps(crumb, ensure_ascii=False))
     tags = "".join('<a class="tag" href="%s">%s</a>' % (section_url(a["category"]), esc(t)) for t in a.get("tags", [])[:6])
-    related = [x for x in arts if x["category"] == a["category"] and x["slug"] != a["slug"]][:3]
-    if len(related) < 3:
-        related += [x for x in arts if x["slug"] != a["slug"] and x not in related][:3 - len(related)]
+    related = [x for x in arts if x["category"] == a["category"] and x["slug"] != a["slug"]][:4]
+    if len(related) < 4:
+        related += [x for x in arts if x["slug"] != a["slug"] and x not in related][:4 - len(related)]
     rel_html = "".join('<li><a href="%s"><span class="chip">%s</span><h4>%s</h4></a></li>' % (article_path(x), esc(x["category"]), esc(x["title"])) for x in related)
     body = """<main class="wrap article">
   <nav class="crumbs"><a href="/">%s</a> <span>/</span> <a href="%s">%s</a></nav>
@@ -460,6 +501,7 @@ def article_page(a, arts):
     return head(a["title"] + " | " + SITE["name"], a.get("summary", ""), href,
                 canonical=(ORIGIN + dup if dup else None),
                 extra=extra, date=None if dup else a["date"],
+                image=(SITE["origin"] + a["cover"]) if a.get("cover") else "", image_alt=a["title"],
                 robots="noindex,follow" if dup else None,
                 no_alternates=bool(dup), og_type="article") + header(a["category"]) + body + footer()
 
@@ -496,7 +538,7 @@ def stub_page(entry):
               "datePublished": (iso_dt(date) or None) if date else None,
               "dateModified": (iso_dt(date) or None) if date else None,
               "inLanguage": LANG, "mainEntityOfPage": ORIGIN + path,
-              "author": {"@type": "Person", "name": SITE["author"], "url": "https://www.jafarbdran.com/"},
+              "author": {"@type": "Person", "name": SITE["author"], "url": "https://www.jafarbdran.com/", "sameAs": AUTHOR_SAMEAS},
               "publisher": {"@type": "NewsMediaOrganization", "name": SITE["name"] + " | " + SITE["tagline"],
                             "logo": {"@type": "ImageObject", "url": ORIGIN + "/assets/logo.png", "width": 512, "height": 512}}}
     extra = '<script type="application/ld+json">%s</script>' % json.dumps(schema, ensure_ascii=False)
@@ -812,6 +854,7 @@ def main():
         a.setdefault("tags", [])
     arts.sort(key=lambda a: a["date"], reverse=True)
     assert_no_production_notes(arts)
+    enrich_served()
     # a stale cross-language index would silently drop hreflang: catch it here
     if LANGINDEX:
         stale = [a for a in arts if article_path(a) not in LANGINDEX["served"].get(LANG, {})]
