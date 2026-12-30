@@ -108,6 +108,18 @@
     "ru": "/2026/12/eztaxreturn-breach-2-6-million.html",
     "pt": "/2026/12/eztaxreturn-breach-2-6-million.html"
    }
+  },
+  {
+   "key": "indonesia-dukcapil-ransomware-registry",
+   "paths": {
+    "ar": "/2026/12/indonesia-dukcapil-ransomware-registry.html",
+    "en": "/2026/12/indonesia-dukcapil-ransomware-registry.html",
+    "es": "/2026/12/indonesia-dukcapil-ransomware-registry.html",
+    "de": "/2026/12/indonesia-dukcapil-ransomware-registry.html",
+    "fr": "/2026/12/indonesia-dukcapil-ransomware-registry.html",
+    "ru": "/2026/12/indonesia-dukcapil-ransomware-registry.html",
+    "pt": "/2026/12/indonesia-dukcapil-ransomware-registry.html"
+   }
   }
  ],
  "served": {
@@ -551,7 +563,8 @@
    "/2026/12/yotpo-vendor-breach-ikea-casio-patagonia.html": "",
    "/2026/12/jio-payments-bank-vendor-fraud.html": "",
    "/2026/12/egypt-breach-claims-72-hour-rule.html": "",
-   "/2026/12/eztaxreturn-breach-2-6-million.html": ""
+   "/2026/12/eztaxreturn-breach-2-6-million.html": "",
+   "/2026/12/indonesia-dukcapil-ransomware-registry.html": ""
   },
   "de": {
    "/2026/11/flight-centre-passdaten-externes-system.html": "2026-11-26",
@@ -820,7 +833,8 @@
    "/2026/12/yotpo-vendor-breach-ikea-casio-patagonia.html": "",
    "/2026/12/jio-payments-bank-vendor-fraud.html": "",
    "/2026/12/egypt-breach-claims-72-hour-rule.html": "",
-   "/2026/12/eztaxreturn-breach-2-6-million.html": ""
+   "/2026/12/eztaxreturn-breach-2-6-million.html": "",
+   "/2026/12/indonesia-dukcapil-ransomware-registry.html": ""
   },
   "en": {
    "/2026/11/flight-centre-passport-data-third-party.html": "2026-11-26",
@@ -1145,7 +1159,8 @@
    "/2026/12/yotpo-vendor-breach-ikea-casio-patagonia.html": "",
    "/2026/12/jio-payments-bank-vendor-fraud.html": "",
    "/2026/12/egypt-breach-claims-72-hour-rule.html": "",
-   "/2026/12/eztaxreturn-breach-2-6-million.html": ""
+   "/2026/12/eztaxreturn-breach-2-6-million.html": "",
+   "/2026/12/indonesia-dukcapil-ransomware-registry.html": ""
   },
   "es": {
    "/2026/11/flight-centre-pasaportes-sistema-externo.html": "2026-11-26",
@@ -1415,7 +1430,8 @@
    "/2026/12/yotpo-vendor-breach-ikea-casio-patagonia.html": "",
    "/2026/12/jio-payments-bank-vendor-fraud.html": "",
    "/2026/12/egypt-breach-claims-72-hour-rule.html": "",
-   "/2026/12/eztaxreturn-breach-2-6-million.html": ""
+   "/2026/12/eztaxreturn-breach-2-6-million.html": "",
+   "/2026/12/indonesia-dukcapil-ransomware-registry.html": ""
   },
   "fr": {
    "/2026/11/flight-centre-passeports-systeme-tiers.html": "2026-11-26",
@@ -1685,7 +1701,8 @@
    "/2026/12/yotpo-vendor-breach-ikea-casio-patagonia.html": "",
    "/2026/12/jio-payments-bank-vendor-fraud.html": "",
    "/2026/12/egypt-breach-claims-72-hour-rule.html": "",
-   "/2026/12/eztaxreturn-breach-2-6-million.html": ""
+   "/2026/12/eztaxreturn-breach-2-6-million.html": "",
+   "/2026/12/indonesia-dukcapil-ransomware-registry.html": ""
   },
   "pt": {
    "/2026/11/flight-centre-passaportes-sistema-externo.html": "2026-11-26",
@@ -1956,7 +1973,8 @@
    "/2026/12/yotpo-vendor-breach-ikea-casio-patagonia.html": "",
    "/2026/12/jio-payments-bank-vendor-fraud.html": "",
    "/2026/12/egypt-breach-claims-72-hour-rule.html": "",
-   "/2026/12/eztaxreturn-breach-2-6-million.html": ""
+   "/2026/12/eztaxreturn-breach-2-6-million.html": "",
+   "/2026/12/indonesia-dukcapil-ransomware-registry.html": ""
   },
   "ru": {
    "/2026/11/flight-centre-pasporta-tretya-sistema.html": "2026-11-26",
@@ -2229,7 +2247,8 @@
    "/2026/12/yotpo-vendor-breach-ikea-casio-patagonia.html": "",
    "/2026/12/jio-payments-bank-vendor-fraud.html": "",
    "/2026/12/egypt-breach-claims-72-hour-rule.html": "",
-   "/2026/12/eztaxreturn-breach-2-6-million.html": ""
+   "/2026/12/eztaxreturn-breach-2-6-million.html": "",
+   "/2026/12/indonesia-dukcapil-ransomware-registry.html": ""
   }
  },
  "sites": {
