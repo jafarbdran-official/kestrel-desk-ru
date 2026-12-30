@@ -72,6 +72,18 @@
     "ru": "/2026/12/yotpo-vendor-breach-ikea-casio-patagonia.html",
     "pt": "/2026/12/yotpo-vendor-breach-ikea-casio-patagonia.html"
    }
+  },
+  {
+   "key": "jio-payments-bank-vendor-fraud",
+   "paths": {
+    "ar": "/2026/12/jio-payments-bank-vendor-fraud.html",
+    "en": "/2026/12/jio-payments-bank-vendor-fraud.html",
+    "es": "/2026/12/jio-payments-bank-vendor-fraud.html",
+    "de": "/2026/12/jio-payments-bank-vendor-fraud.html",
+    "fr": "/2026/12/jio-payments-bank-vendor-fraud.html",
+    "ru": "/2026/12/jio-payments-bank-vendor-fraud.html",
+    "pt": "/2026/12/jio-payments-bank-vendor-fraud.html"
+   }
   }
  ],
  "served": {
@@ -512,7 +524,8 @@
    "/2026/12/google-gemini-4-code-theft-sec-disclosure.html": "",
    "/2026/12/ireland-christmas-checkout-breach-wave.html": "",
    "/2026/12/citrix-endpoint-management-cloud-breach.html": "",
-   "/2026/12/yotpo-vendor-breach-ikea-casio-patagonia.html": ""
+   "/2026/12/yotpo-vendor-breach-ikea-casio-patagonia.html": "",
+   "/2026/12/jio-payments-bank-vendor-fraud.html": ""
   },
   "de": {
    "/2026/11/flight-centre-passdaten-externes-system.html": "2026-11-26",
@@ -778,7 +791,8 @@
    "/2026/12/google-gemini-4-code-theft-sec-disclosure.html": "",
    "/2026/12/ireland-christmas-checkout-breach-wave.html": "",
    "/2026/12/citrix-endpoint-management-cloud-breach.html": "",
-   "/2026/12/yotpo-vendor-breach-ikea-casio-patagonia.html": ""
+   "/2026/12/yotpo-vendor-breach-ikea-casio-patagonia.html": "",
+   "/2026/12/jio-payments-bank-vendor-fraud.html": ""
   },
   "en": {
    "/2026/11/flight-centre-passport-data-third-party.html": "2026-11-26",
@@ -1100,7 +1114,8 @@
    "/2026/12/google-gemini-4-code-theft-sec-disclosure.html": "",
    "/2026/12/ireland-christmas-checkout-breach-wave.html": "",
    "/2026/12/citrix-endpoint-management-cloud-breach.html": "",
-   "/2026/12/yotpo-vendor-breach-ikea-casio-patagonia.html": ""
+   "/2026/12/yotpo-vendor-breach-ikea-casio-patagonia.html": "",
+   "/2026/12/jio-payments-bank-vendor-fraud.html": ""
   },
   "es": {
    "/2026/11/flight-centre-pasaportes-sistema-externo.html": "2026-11-26",
@@ -1367,7 +1382,8 @@
    "/2026/12/google-gemini-4-code-theft-sec-disclosure.html": "",
    "/2026/12/ireland-christmas-checkout-breach-wave.html": "",
    "/2026/12/citrix-endpoint-management-cloud-breach.html": "",
-   "/2026/12/yotpo-vendor-breach-ikea-casio-patagonia.html": ""
+   "/2026/12/yotpo-vendor-breach-ikea-casio-patagonia.html": "",
+   "/2026/12/jio-payments-bank-vendor-fraud.html": ""
   },
   "fr": {
    "/2026/11/flight-centre-passeports-systeme-tiers.html": "2026-11-26",
@@ -1634,7 +1650,8 @@
    "/2026/12/google-gemini-4-code-theft-sec-disclosure.html": "",
    "/2026/12/ireland-christmas-checkout-breach-wave.html": "",
    "/2026/12/citrix-endpoint-management-cloud-breach.html": "",
-   "/2026/12/yotpo-vendor-breach-ikea-casio-patagonia.html": ""
+   "/2026/12/yotpo-vendor-breach-ikea-casio-patagonia.html": "",
+   "/2026/12/jio-payments-bank-vendor-fraud.html": ""
   },
   "pt": {
    "/2026/11/flight-centre-passaportes-sistema-externo.html": "2026-11-26",
@@ -1902,7 +1919,8 @@
    "/2026/12/google-gemini-4-code-theft-sec-disclosure.html": "",
    "/2026/12/ireland-christmas-checkout-breach-wave.html": "",
    "/2026/12/citrix-endpoint-management-cloud-breach.html": "",
-   "/2026/12/yotpo-vendor-breach-ikea-casio-patagonia.html": ""
+   "/2026/12/yotpo-vendor-breach-ikea-casio-patagonia.html": "",
+   "/2026/12/jio-payments-bank-vendor-fraud.html": ""
   },
   "ru": {
    "/2026/11/flight-centre-pasporta-tretya-sistema.html": "2026-11-26",
@@ -2172,7 +2190,8 @@
    "/2026/12/google-gemini-4-code-theft-sec-disclosure.html": "",
    "/2026/12/ireland-christmas-checkout-breach-wave.html": "",
    "/2026/12/citrix-endpoint-management-cloud-breach.html": "",
-   "/2026/12/yotpo-vendor-breach-ikea-casio-patagonia.html": ""
+   "/2026/12/yotpo-vendor-breach-ikea-casio-patagonia.html": "",
+   "/2026/12/jio-payments-bank-vendor-fraud.html": ""
   }
  },
  "sites": {
