@@ -144,6 +144,18 @@
     "ru": "/2026/12/monoprix-breach-luxembourg-customers.html",
     "pt": "/2026/12/monoprix-breach-luxembourg-customers.html"
    }
+  },
+  {
+   "key": "vail-resorts-inception-intrusion-payroll",
+   "paths": {
+    "ar": "/2026/12/vail-resorts-inception-intrusion-payroll.html",
+    "en": "/2026/12/vail-resorts-inception-intrusion-payroll.html",
+    "es": "/2026/12/vail-resorts-inception-intrusion-payroll.html",
+    "de": "/2026/12/vail-resorts-inception-intrusion-payroll.html",
+    "fr": "/2026/12/vail-resorts-inception-intrusion-payroll.html",
+    "ru": "/2026/12/vail-resorts-inception-intrusion-payroll.html",
+    "pt": "/2026/12/vail-resorts-inception-intrusion-payroll.html"
+   }
   }
  ],
  "served": {
@@ -590,7 +602,8 @@
    "/2026/12/eztaxreturn-breach-2-6-million.html": "",
    "/2026/12/indonesia-dukcapil-ransomware-registry.html": "",
    "/2026/12/qatar-jordan-iraq-otp-fraud-warnings.html": "",
-   "/2026/12/monoprix-breach-luxembourg-customers.html": ""
+   "/2026/12/monoprix-breach-luxembourg-customers.html": "",
+   "/2026/12/vail-resorts-inception-intrusion-payroll.html": ""
   },
   "de": {
    "/2026/11/flight-centre-passdaten-externes-system.html": "2026-11-26",
@@ -862,7 +875,8 @@
    "/2026/12/eztaxreturn-breach-2-6-million.html": "",
    "/2026/12/indonesia-dukcapil-ransomware-registry.html": "",
    "/2026/12/qatar-jordan-iraq-otp-fraud-warnings.html": "",
-   "/2026/12/monoprix-breach-luxembourg-customers.html": ""
+   "/2026/12/monoprix-breach-luxembourg-customers.html": "",
+   "/2026/12/vail-resorts-inception-intrusion-payroll.html": ""
   },
   "en": {
    "/2026/11/flight-centre-passport-data-third-party.html": "2026-11-26",
@@ -1190,7 +1204,8 @@
    "/2026/12/eztaxreturn-breach-2-6-million.html": "",
    "/2026/12/indonesia-dukcapil-ransomware-registry.html": "",
    "/2026/12/qatar-jordan-iraq-otp-fraud-warnings.html": "",
-   "/2026/12/monoprix-breach-luxembourg-customers.html": ""
+   "/2026/12/monoprix-breach-luxembourg-customers.html": "",
+   "/2026/12/vail-resorts-inception-intrusion-payroll.html": ""
   },
   "es": {
    "/2026/11/flight-centre-pasaportes-sistema-externo.html": "2026-11-26",
@@ -1463,7 +1478,8 @@
    "/2026/12/eztaxreturn-breach-2-6-million.html": "",
    "/2026/12/indonesia-dukcapil-ransomware-registry.html": "",
    "/2026/12/qatar-jordan-iraq-otp-fraud-warnings.html": "",
-   "/2026/12/monoprix-breach-luxembourg-customers.html": ""
+   "/2026/12/monoprix-breach-luxembourg-customers.html": "",
+   "/2026/12/vail-resorts-inception-intrusion-payroll.html": ""
   },
   "fr": {
    "/2026/11/flight-centre-passeports-systeme-tiers.html": "2026-11-26",
@@ -1736,7 +1752,8 @@
    "/2026/12/eztaxreturn-breach-2-6-million.html": "",
    "/2026/12/indonesia-dukcapil-ransomware-registry.html": "",
    "/2026/12/qatar-jordan-iraq-otp-fraud-warnings.html": "",
-   "/2026/12/monoprix-breach-luxembourg-customers.html": ""
+   "/2026/12/monoprix-breach-luxembourg-customers.html": "",
+   "/2026/12/vail-resorts-inception-intrusion-payroll.html": ""
   },
   "pt": {
    "/2026/11/flight-centre-passaportes-sistema-externo.html": "2026-11-26",
@@ -2010,7 +2027,8 @@
    "/2026/12/eztaxreturn-breach-2-6-million.html": "",
    "/2026/12/indonesia-dukcapil-ransomware-registry.html": "",
    "/2026/12/qatar-jordan-iraq-otp-fraud-warnings.html": "",
-   "/2026/12/monoprix-breach-luxembourg-customers.html": ""
+   "/2026/12/monoprix-breach-luxembourg-customers.html": "",
+   "/2026/12/vail-resorts-inception-intrusion-payroll.html": ""
   },
   "ru": {
    "/2026/11/flight-centre-pasporta-tretya-sistema.html": "2026-11-26",
@@ -2286,7 +2304,8 @@
    "/2026/12/eztaxreturn-breach-2-6-million.html": "",
    "/2026/12/indonesia-dukcapil-ransomware-registry.html": "",
    "/2026/12/qatar-jordan-iraq-otp-fraud-warnings.html": "",
-   "/2026/12/monoprix-breach-luxembourg-customers.html": ""
+   "/2026/12/monoprix-breach-luxembourg-customers.html": "",
+   "/2026/12/vail-resorts-inception-intrusion-payroll.html": ""
   }
  },
  "sites": {
