@@ -84,6 +84,18 @@
     "ru": "/2026/12/jio-payments-bank-vendor-fraud.html",
     "pt": "/2026/12/jio-payments-bank-vendor-fraud.html"
    }
+  },
+  {
+   "key": "egypt-breach-claims-72-hour-rule",
+   "paths": {
+    "ar": "/2026/12/egypt-breach-claims-72-hour-rule.html",
+    "en": "/2026/12/egypt-breach-claims-72-hour-rule.html",
+    "es": "/2026/12/egypt-breach-claims-72-hour-rule.html",
+    "de": "/2026/12/egypt-breach-claims-72-hour-rule.html",
+    "fr": "/2026/12/egypt-breach-claims-72-hour-rule.html",
+    "ru": "/2026/12/egypt-breach-claims-72-hour-rule.html",
+    "pt": "/2026/12/egypt-breach-claims-72-hour-rule.html"
+   }
   }
  ],
  "served": {
@@ -525,7 +537,8 @@
    "/2026/12/ireland-christmas-checkout-breach-wave.html": "",
    "/2026/12/citrix-endpoint-management-cloud-breach.html": "",
    "/2026/12/yotpo-vendor-breach-ikea-casio-patagonia.html": "",
-   "/2026/12/jio-payments-bank-vendor-fraud.html": ""
+   "/2026/12/jio-payments-bank-vendor-fraud.html": "",
+   "/2026/12/egypt-breach-claims-72-hour-rule.html": ""
   },
   "de": {
    "/2026/11/flight-centre-passdaten-externes-system.html": "2026-11-26",
@@ -792,7 +805,8 @@
    "/2026/12/ireland-christmas-checkout-breach-wave.html": "",
    "/2026/12/citrix-endpoint-management-cloud-breach.html": "",
    "/2026/12/yotpo-vendor-breach-ikea-casio-patagonia.html": "",
-   "/2026/12/jio-payments-bank-vendor-fraud.html": ""
+   "/2026/12/jio-payments-bank-vendor-fraud.html": "",
+   "/2026/12/egypt-breach-claims-72-hour-rule.html": ""
   },
   "en": {
    "/2026/11/flight-centre-passport-data-third-party.html": "2026-11-26",
@@ -1115,7 +1129,8 @@
    "/2026/12/ireland-christmas-checkout-breach-wave.html": "",
    "/2026/12/citrix-endpoint-management-cloud-breach.html": "",
    "/2026/12/yotpo-vendor-breach-ikea-casio-patagonia.html": "",
-   "/2026/12/jio-payments-bank-vendor-fraud.html": ""
+   "/2026/12/jio-payments-bank-vendor-fraud.html": "",
+   "/2026/12/egypt-breach-claims-72-hour-rule.html": ""
   },
   "es": {
    "/2026/11/flight-centre-pasaportes-sistema-externo.html": "2026-11-26",
@@ -1383,7 +1398,8 @@
    "/2026/12/ireland-christmas-checkout-breach-wave.html": "",
    "/2026/12/citrix-endpoint-management-cloud-breach.html": "",
    "/2026/12/yotpo-vendor-breach-ikea-casio-patagonia.html": "",
-   "/2026/12/jio-payments-bank-vendor-fraud.html": ""
+   "/2026/12/jio-payments-bank-vendor-fraud.html": "",
+   "/2026/12/egypt-breach-claims-72-hour-rule.html": ""
   },
   "fr": {
    "/2026/11/flight-centre-passeports-systeme-tiers.html": "2026-11-26",
@@ -1651,7 +1667,8 @@
    "/2026/12/ireland-christmas-checkout-breach-wave.html": "",
    "/2026/12/citrix-endpoint-management-cloud-breach.html": "",
    "/2026/12/yotpo-vendor-breach-ikea-casio-patagonia.html": "",
-   "/2026/12/jio-payments-bank-vendor-fraud.html": ""
+   "/2026/12/jio-payments-bank-vendor-fraud.html": "",
+   "/2026/12/egypt-breach-claims-72-hour-rule.html": ""
   },
   "pt": {
    "/2026/11/flight-centre-passaportes-sistema-externo.html": "2026-11-26",
@@ -1920,7 +1937,8 @@
    "/2026/12/ireland-christmas-checkout-breach-wave.html": "",
    "/2026/12/citrix-endpoint-management-cloud-breach.html": "",
    "/2026/12/yotpo-vendor-breach-ikea-casio-patagonia.html": "",
-   "/2026/12/jio-payments-bank-vendor-fraud.html": ""
+   "/2026/12/jio-payments-bank-vendor-fraud.html": "",
+   "/2026/12/egypt-breach-claims-72-hour-rule.html": ""
   },
   "ru": {
    "/2026/11/flight-centre-pasporta-tretya-sistema.html": "2026-11-26",
@@ -2191,7 +2209,8 @@
    "/2026/12/ireland-christmas-checkout-breach-wave.html": "",
    "/2026/12/citrix-endpoint-management-cloud-breach.html": "",
    "/2026/12/yotpo-vendor-breach-ikea-casio-patagonia.html": "",
-   "/2026/12/jio-payments-bank-vendor-fraud.html": ""
+   "/2026/12/jio-payments-bank-vendor-fraud.html": "",
+   "/2026/12/egypt-breach-claims-72-hour-rule.html": ""
   }
  },
  "sites": {
