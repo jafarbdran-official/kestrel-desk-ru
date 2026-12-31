@@ -252,6 +252,18 @@
     "ru": "/2026/12/action-for-aids-singapore-hiv-test-records-breach.html",
     "pt": "/2026/12/action-for-aids-singapore-hiv-test-records-breach.html"
    }
+  },
+  {
+   "key": "equifax-australia-lender-credentials-credit-files",
+   "paths": {
+    "ar": "/2026/12/equifax-australia-lender-credentials-credit-files.html",
+    "en": "/2026/12/equifax-australia-lender-credentials-credit-files.html",
+    "es": "/2026/12/equifax-australia-lender-credentials-credit-files.html",
+    "de": "/2026/12/equifax-australia-lender-credentials-credit-files.html",
+    "fr": "/2026/12/equifax-australia-lender-credentials-credit-files.html",
+    "ru": "/2026/12/equifax-australia-lender-credentials-credit-files.html",
+    "pt": "/2026/12/equifax-australia-lender-credentials-credit-files.html"
+   }
   }
  ],
  "served": {
@@ -707,7 +719,8 @@
    "/2026/12/singapore-pools-onboarding-identity-breach.html": "",
    "/2026/12/zoho-employee-accounts-customer-billing-records.html": "",
    "/2026/12/morocco-ministry-hack-claim-broker-data.html": "",
-   "/2026/12/action-for-aids-singapore-hiv-test-records-breach.html": ""
+   "/2026/12/action-for-aids-singapore-hiv-test-records-breach.html": "",
+   "/2026/12/equifax-australia-lender-credentials-credit-files.html": ""
   },
   "de": {
    "/2026/11/flight-centre-passdaten-externes-system.html": "2026-11-26",
@@ -988,7 +1001,8 @@
    "/2026/12/singapore-pools-onboarding-identity-breach.html": "",
    "/2026/12/zoho-employee-accounts-customer-billing-records.html": "",
    "/2026/12/morocco-ministry-hack-claim-broker-data.html": "",
-   "/2026/12/action-for-aids-singapore-hiv-test-records-breach.html": ""
+   "/2026/12/action-for-aids-singapore-hiv-test-records-breach.html": "",
+   "/2026/12/equifax-australia-lender-credentials-credit-files.html": ""
   },
   "en": {
    "/2026/11/flight-centre-passport-data-third-party.html": "2026-11-26",
@@ -1325,7 +1339,8 @@
    "/2026/12/singapore-pools-onboarding-identity-breach.html": "",
    "/2026/12/zoho-employee-accounts-customer-billing-records.html": "",
    "/2026/12/morocco-ministry-hack-claim-broker-data.html": "",
-   "/2026/12/action-for-aids-singapore-hiv-test-records-breach.html": ""
+   "/2026/12/action-for-aids-singapore-hiv-test-records-breach.html": "",
+   "/2026/12/equifax-australia-lender-credentials-credit-files.html": ""
   },
   "es": {
    "/2026/11/flight-centre-pasaportes-sistema-externo.html": "2026-11-26",
@@ -1607,7 +1622,8 @@
    "/2026/12/singapore-pools-onboarding-identity-breach.html": "",
    "/2026/12/zoho-employee-accounts-customer-billing-records.html": "",
    "/2026/12/morocco-ministry-hack-claim-broker-data.html": "",
-   "/2026/12/action-for-aids-singapore-hiv-test-records-breach.html": ""
+   "/2026/12/action-for-aids-singapore-hiv-test-records-breach.html": "",
+   "/2026/12/equifax-australia-lender-credentials-credit-files.html": ""
   },
   "fr": {
    "/2026/11/flight-centre-passeports-systeme-tiers.html": "2026-11-26",
@@ -1889,7 +1905,8 @@
    "/2026/12/singapore-pools-onboarding-identity-breach.html": "",
    "/2026/12/zoho-employee-accounts-customer-billing-records.html": "",
    "/2026/12/morocco-ministry-hack-claim-broker-data.html": "",
-   "/2026/12/action-for-aids-singapore-hiv-test-records-breach.html": ""
+   "/2026/12/action-for-aids-singapore-hiv-test-records-breach.html": "",
+   "/2026/12/equifax-australia-lender-credentials-credit-files.html": ""
   },
   "pt": {
    "/2026/11/flight-centre-passaportes-sistema-externo.html": "2026-11-26",
@@ -2172,7 +2189,8 @@
    "/2026/12/singapore-pools-onboarding-identity-breach.html": "",
    "/2026/12/zoho-employee-accounts-customer-billing-records.html": "",
    "/2026/12/morocco-ministry-hack-claim-broker-data.html": "",
-   "/2026/12/action-for-aids-singapore-hiv-test-records-breach.html": ""
+   "/2026/12/action-for-aids-singapore-hiv-test-records-breach.html": "",
+   "/2026/12/equifax-australia-lender-credentials-credit-files.html": ""
   },
   "ru": {
    "/2026/11/flight-centre-pasporta-tretya-sistema.html": "2026-11-26",
@@ -2457,7 +2475,8 @@
    "/2026/12/singapore-pools-onboarding-identity-breach.html": "",
    "/2026/12/zoho-employee-accounts-customer-billing-records.html": "",
    "/2026/12/morocco-ministry-hack-claim-broker-data.html": "",
-   "/2026/12/action-for-aids-singapore-hiv-test-records-breach.html": ""
+   "/2026/12/action-for-aids-singapore-hiv-test-records-breach.html": "",
+   "/2026/12/equifax-australia-lender-credentials-credit-files.html": ""
   }
  },
  "sites": {
