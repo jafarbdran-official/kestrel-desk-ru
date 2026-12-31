@@ -348,6 +348,18 @@
     "ru": "/2026/12/oscar-health-three-breaches-8-million.html",
     "pt": "/2026/12/oscar-health-three-breaches-8-million.html"
    }
+  },
+  {
+   "key": "rhode-island-judiciary-outage-paper-courts",
+   "paths": {
+    "ar": "/2026/12/rhode-island-judiciary-outage-paper-courts.html",
+    "en": "/2026/12/rhode-island-judiciary-outage-paper-courts.html",
+    "es": "/2026/12/rhode-island-judiciary-outage-paper-courts.html",
+    "de": "/2026/12/rhode-island-judiciary-outage-paper-courts.html",
+    "fr": "/2026/12/rhode-island-judiciary-outage-paper-courts.html",
+    "ru": "/2026/12/rhode-island-judiciary-outage-paper-courts.html",
+    "pt": "/2026/12/rhode-island-judiciary-outage-paper-courts.html"
+   }
   }
  ],
  "served": {
@@ -811,7 +823,8 @@
    "/2026/12/maybank-singapore-authentication-2fa-bypass.html": "",
    "/2026/12/brunello-cucinelli-ransom-demand-second-wave.html": "",
    "/2026/12/trellix-vcenter-kev-management-plane-exploited.html": "",
-   "/2026/12/oscar-health-three-breaches-8-million.html": ""
+   "/2026/12/oscar-health-three-breaches-8-million.html": "",
+   "/2026/12/rhode-island-judiciary-outage-paper-courts.html": ""
   },
   "de": {
    "/2026/11/flight-centre-passdaten-externes-system.html": "2026-11-26",
@@ -1100,7 +1113,8 @@
    "/2026/12/maybank-singapore-authentication-2fa-bypass.html": "",
    "/2026/12/brunello-cucinelli-ransom-demand-second-wave.html": "",
    "/2026/12/trellix-vcenter-kev-management-plane-exploited.html": "",
-   "/2026/12/oscar-health-three-breaches-8-million.html": ""
+   "/2026/12/oscar-health-three-breaches-8-million.html": "",
+   "/2026/12/rhode-island-judiciary-outage-paper-courts.html": ""
   },
   "en": {
    "/2026/11/flight-centre-passport-data-third-party.html": "2026-11-26",
@@ -1445,7 +1459,8 @@
    "/2026/12/maybank-singapore-authentication-2fa-bypass.html": "",
    "/2026/12/brunello-cucinelli-ransom-demand-second-wave.html": "",
    "/2026/12/trellix-vcenter-kev-management-plane-exploited.html": "",
-   "/2026/12/oscar-health-three-breaches-8-million.html": ""
+   "/2026/12/oscar-health-three-breaches-8-million.html": "",
+   "/2026/12/rhode-island-judiciary-outage-paper-courts.html": ""
   },
   "es": {
    "/2026/11/flight-centre-pasaportes-sistema-externo.html": "2026-11-26",
@@ -1735,7 +1750,8 @@
    "/2026/12/maybank-singapore-authentication-2fa-bypass.html": "",
    "/2026/12/brunello-cucinelli-ransom-demand-second-wave.html": "",
    "/2026/12/trellix-vcenter-kev-management-plane-exploited.html": "",
-   "/2026/12/oscar-health-three-breaches-8-million.html": ""
+   "/2026/12/oscar-health-three-breaches-8-million.html": "",
+   "/2026/12/rhode-island-judiciary-outage-paper-courts.html": ""
   },
   "fr": {
    "/2026/11/flight-centre-passeports-systeme-tiers.html": "2026-11-26",
@@ -2025,7 +2041,8 @@
    "/2026/12/maybank-singapore-authentication-2fa-bypass.html": "",
    "/2026/12/brunello-cucinelli-ransom-demand-second-wave.html": "",
    "/2026/12/trellix-vcenter-kev-management-plane-exploited.html": "",
-   "/2026/12/oscar-health-three-breaches-8-million.html": ""
+   "/2026/12/oscar-health-three-breaches-8-million.html": "",
+   "/2026/12/rhode-island-judiciary-outage-paper-courts.html": ""
   },
   "pt": {
    "/2026/11/flight-centre-passaportes-sistema-externo.html": "2026-11-26",
@@ -2316,7 +2333,8 @@
    "/2026/12/maybank-singapore-authentication-2fa-bypass.html": "",
    "/2026/12/brunello-cucinelli-ransom-demand-second-wave.html": "",
    "/2026/12/trellix-vcenter-kev-management-plane-exploited.html": "",
-   "/2026/12/oscar-health-three-breaches-8-million.html": ""
+   "/2026/12/oscar-health-three-breaches-8-million.html": "",
+   "/2026/12/rhode-island-judiciary-outage-paper-courts.html": ""
   },
   "ru": {
    "/2026/11/flight-centre-pasporta-tretya-sistema.html": "2026-11-26",
@@ -2609,7 +2627,8 @@
    "/2026/12/maybank-singapore-authentication-2fa-bypass.html": "",
    "/2026/12/brunello-cucinelli-ransom-demand-second-wave.html": "",
    "/2026/12/trellix-vcenter-kev-management-plane-exploited.html": "",
-   "/2026/12/oscar-health-three-breaches-8-million.html": ""
+   "/2026/12/oscar-health-three-breaches-8-million.html": "",
+   "/2026/12/rhode-island-judiciary-outage-paper-courts.html": ""
   }
  },
  "sites": {
