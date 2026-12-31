@@ -264,6 +264,30 @@
     "ru": "/2026/12/equifax-australia-lender-credentials-credit-files.html",
     "pt": "/2026/12/equifax-australia-lender-credentials-credit-files.html"
    }
+  },
+  {
+   "key": "taiwan-mydata-api-bypass-household-records",
+   "paths": {
+    "ar": "/2026/12/taiwan-mydata-api-bypass-household-records.html",
+    "en": "/2026/12/taiwan-mydata-api-bypass-household-records.html",
+    "es": "/2026/12/taiwan-mydata-api-bypass-household-records.html",
+    "de": "/2026/12/taiwan-mydata-api-bypass-household-records.html",
+    "fr": "/2026/12/taiwan-mydata-api-bypass-household-records.html",
+    "ru": "/2026/12/taiwan-mydata-api-bypass-household-records.html",
+    "pt": "/2026/12/taiwan-mydata-api-bypass-household-records.html"
+   }
+  },
+  {
+   "key": "mtn-zain-syria-network-rebrand",
+   "paths": {
+    "ar": "/2026/12/mtn-zain-syria-network-rebrand.html",
+    "en": "/2026/12/mtn-zain-syria-network-rebrand.html",
+    "es": "/2026/12/mtn-zain-syria-network-rebrand.html",
+    "de": "/2026/12/mtn-zain-syria-network-rebrand.html",
+    "fr": "/2026/12/mtn-zain-syria-network-rebrand.html",
+    "ru": "/2026/12/mtn-zain-syria-network-rebrand.html",
+    "pt": "/2026/12/mtn-zain-syria-network-rebrand.html"
+   }
   }
  ],
  "served": {
@@ -720,7 +744,9 @@
    "/2026/12/zoho-employee-accounts-customer-billing-records.html": "",
    "/2026/12/morocco-ministry-hack-claim-broker-data.html": "",
    "/2026/12/action-for-aids-singapore-hiv-test-records-breach.html": "",
-   "/2026/12/equifax-australia-lender-credentials-credit-files.html": ""
+   "/2026/12/equifax-australia-lender-credentials-credit-files.html": "",
+   "/2026/12/taiwan-mydata-api-bypass-household-records.html": "",
+   "/2026/12/mtn-zain-syria-network-rebrand.html": ""
   },
   "de": {
    "/2026/11/flight-centre-passdaten-externes-system.html": "2026-11-26",
@@ -1002,7 +1028,9 @@
    "/2026/12/zoho-employee-accounts-customer-billing-records.html": "",
    "/2026/12/morocco-ministry-hack-claim-broker-data.html": "",
    "/2026/12/action-for-aids-singapore-hiv-test-records-breach.html": "",
-   "/2026/12/equifax-australia-lender-credentials-credit-files.html": ""
+   "/2026/12/equifax-australia-lender-credentials-credit-files.html": "",
+   "/2026/12/taiwan-mydata-api-bypass-household-records.html": "",
+   "/2026/12/mtn-zain-syria-network-rebrand.html": ""
   },
   "en": {
    "/2026/11/flight-centre-passport-data-third-party.html": "2026-11-26",
@@ -1340,7 +1368,9 @@
    "/2026/12/zoho-employee-accounts-customer-billing-records.html": "",
    "/2026/12/morocco-ministry-hack-claim-broker-data.html": "",
    "/2026/12/action-for-aids-singapore-hiv-test-records-breach.html": "",
-   "/2026/12/equifax-australia-lender-credentials-credit-files.html": ""
+   "/2026/12/equifax-australia-lender-credentials-credit-files.html": "",
+   "/2026/12/taiwan-mydata-api-bypass-household-records.html": "",
+   "/2026/12/mtn-zain-syria-network-rebrand.html": ""
   },
   "es": {
    "/2026/11/flight-centre-pasaportes-sistema-externo.html": "2026-11-26",
@@ -1623,7 +1653,9 @@
    "/2026/12/zoho-employee-accounts-customer-billing-records.html": "",
    "/2026/12/morocco-ministry-hack-claim-broker-data.html": "",
    "/2026/12/action-for-aids-singapore-hiv-test-records-breach.html": "",
-   "/2026/12/equifax-australia-lender-credentials-credit-files.html": ""
+   "/2026/12/equifax-australia-lender-credentials-credit-files.html": "",
+   "/2026/12/taiwan-mydata-api-bypass-household-records.html": "",
+   "/2026/12/mtn-zain-syria-network-rebrand.html": ""
   },
   "fr": {
    "/2026/11/flight-centre-passeports-systeme-tiers.html": "2026-11-26",
@@ -1906,7 +1938,9 @@
    "/2026/12/zoho-employee-accounts-customer-billing-records.html": "",
    "/2026/12/morocco-ministry-hack-claim-broker-data.html": "",
    "/2026/12/action-for-aids-singapore-hiv-test-records-breach.html": "",
-   "/2026/12/equifax-australia-lender-credentials-credit-files.html": ""
+   "/2026/12/equifax-australia-lender-credentials-credit-files.html": "",
+   "/2026/12/taiwan-mydata-api-bypass-household-records.html": "",
+   "/2026/12/mtn-zain-syria-network-rebrand.html": ""
   },
   "pt": {
    "/2026/11/flight-centre-passaportes-sistema-externo.html": "2026-11-26",
@@ -2190,7 +2224,9 @@
    "/2026/12/zoho-employee-accounts-customer-billing-records.html": "",
    "/2026/12/morocco-ministry-hack-claim-broker-data.html": "",
    "/2026/12/action-for-aids-singapore-hiv-test-records-breach.html": "",
-   "/2026/12/equifax-australia-lender-credentials-credit-files.html": ""
+   "/2026/12/equifax-australia-lender-credentials-credit-files.html": "",
+   "/2026/12/taiwan-mydata-api-bypass-household-records.html": "",
+   "/2026/12/mtn-zain-syria-network-rebrand.html": ""
   },
   "ru": {
    "/2026/11/flight-centre-pasporta-tretya-sistema.html": "2026-11-26",
@@ -2476,7 +2512,9 @@
    "/2026/12/zoho-employee-accounts-customer-billing-records.html": "",
    "/2026/12/morocco-ministry-hack-claim-broker-data.html": "",
    "/2026/12/action-for-aids-singapore-hiv-test-records-breach.html": "",
-   "/2026/12/equifax-australia-lender-credentials-credit-files.html": ""
+   "/2026/12/equifax-australia-lender-credentials-credit-files.html": "",
+   "/2026/12/taiwan-mydata-api-bypass-household-records.html": "",
+   "/2026/12/mtn-zain-syria-network-rebrand.html": ""
   }
  },
  "sites": {
