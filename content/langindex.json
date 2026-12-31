@@ -324,6 +324,18 @@
     "ru": "/2026/12/brunello-cucinelli-ransom-demand-second-wave.html",
     "pt": "/2026/12/brunello-cucinelli-ransom-demand-second-wave.html"
    }
+  },
+  {
+   "key": "trellix-vcenter-kev-management-plane-exploited",
+   "paths": {
+    "ar": "/2026/12/trellix-vcenter-kev-management-plane-exploited.html",
+    "en": "/2026/12/trellix-vcenter-kev-management-plane-exploited.html",
+    "es": "/2026/12/trellix-vcenter-kev-management-plane-exploited.html",
+    "de": "/2026/12/trellix-vcenter-kev-management-plane-exploited.html",
+    "fr": "/2026/12/trellix-vcenter-kev-management-plane-exploited.html",
+    "ru": "/2026/12/trellix-vcenter-kev-management-plane-exploited.html",
+    "pt": "/2026/12/trellix-vcenter-kev-management-plane-exploited.html"
+   }
   }
  ],
  "served": {
@@ -785,7 +797,8 @@
    "/2026/12/mtn-zain-syria-network-rebrand.html": "",
    "/2026/12/qatar-ncsa-privacy-compliance-year.html": "",
    "/2026/12/maybank-singapore-authentication-2fa-bypass.html": "",
-   "/2026/12/brunello-cucinelli-ransom-demand-second-wave.html": ""
+   "/2026/12/brunello-cucinelli-ransom-demand-second-wave.html": "",
+   "/2026/12/trellix-vcenter-kev-management-plane-exploited.html": ""
   },
   "de": {
    "/2026/11/flight-centre-passdaten-externes-system.html": "2026-11-26",
@@ -1072,7 +1085,8 @@
    "/2026/12/mtn-zain-syria-network-rebrand.html": "",
    "/2026/12/qatar-ncsa-privacy-compliance-year.html": "",
    "/2026/12/maybank-singapore-authentication-2fa-bypass.html": "",
-   "/2026/12/brunello-cucinelli-ransom-demand-second-wave.html": ""
+   "/2026/12/brunello-cucinelli-ransom-demand-second-wave.html": "",
+   "/2026/12/trellix-vcenter-kev-management-plane-exploited.html": ""
   },
   "en": {
    "/2026/11/flight-centre-passport-data-third-party.html": "2026-11-26",
@@ -1415,7 +1429,8 @@
    "/2026/12/mtn-zain-syria-network-rebrand.html": "",
    "/2026/12/qatar-ncsa-privacy-compliance-year.html": "",
    "/2026/12/maybank-singapore-authentication-2fa-bypass.html": "",
-   "/2026/12/brunello-cucinelli-ransom-demand-second-wave.html": ""
+   "/2026/12/brunello-cucinelli-ransom-demand-second-wave.html": "",
+   "/2026/12/trellix-vcenter-kev-management-plane-exploited.html": ""
   },
   "es": {
    "/2026/11/flight-centre-pasaportes-sistema-externo.html": "2026-11-26",
@@ -1703,7 +1718,8 @@
    "/2026/12/mtn-zain-syria-network-rebrand.html": "",
    "/2026/12/qatar-ncsa-privacy-compliance-year.html": "",
    "/2026/12/maybank-singapore-authentication-2fa-bypass.html": "",
-   "/2026/12/brunello-cucinelli-ransom-demand-second-wave.html": ""
+   "/2026/12/brunello-cucinelli-ransom-demand-second-wave.html": "",
+   "/2026/12/trellix-vcenter-kev-management-plane-exploited.html": ""
   },
   "fr": {
    "/2026/11/flight-centre-passeports-systeme-tiers.html": "2026-11-26",
@@ -1991,7 +2007,8 @@
    "/2026/12/mtn-zain-syria-network-rebrand.html": "",
    "/2026/12/qatar-ncsa-privacy-compliance-year.html": "",
    "/2026/12/maybank-singapore-authentication-2fa-bypass.html": "",
-   "/2026/12/brunello-cucinelli-ransom-demand-second-wave.html": ""
+   "/2026/12/brunello-cucinelli-ransom-demand-second-wave.html": "",
+   "/2026/12/trellix-vcenter-kev-management-plane-exploited.html": ""
   },
   "pt": {
    "/2026/11/flight-centre-passaportes-sistema-externo.html": "2026-11-26",
@@ -2280,7 +2297,8 @@
    "/2026/12/mtn-zain-syria-network-rebrand.html": "",
    "/2026/12/qatar-ncsa-privacy-compliance-year.html": "",
    "/2026/12/maybank-singapore-authentication-2fa-bypass.html": "",
-   "/2026/12/brunello-cucinelli-ransom-demand-second-wave.html": ""
+   "/2026/12/brunello-cucinelli-ransom-demand-second-wave.html": "",
+   "/2026/12/trellix-vcenter-kev-management-plane-exploited.html": ""
   },
   "ru": {
    "/2026/11/flight-centre-pasporta-tretya-sistema.html": "2026-11-26",
@@ -2571,7 +2589,8 @@
    "/2026/12/mtn-zain-syria-network-rebrand.html": "",
    "/2026/12/qatar-ncsa-privacy-compliance-year.html": "",
    "/2026/12/maybank-singapore-authentication-2fa-bypass.html": "",
-   "/2026/12/brunello-cucinelli-ransom-demand-second-wave.html": ""
+   "/2026/12/brunello-cucinelli-ransom-demand-second-wave.html": "",
+   "/2026/12/trellix-vcenter-kev-management-plane-exploited.html": ""
   }
  },
  "sites": {
