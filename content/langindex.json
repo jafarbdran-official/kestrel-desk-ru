@@ -528,6 +528,18 @@
     "ru": "/2027/01/hong-kong-police-recruit-app-accounts-accessed.html",
     "pt": "/2027/01/hong-kong-police-recruit-app-accounts-accessed.html"
    }
+  },
+  {
+   "key": "gulf-post-quantum-cryptography-readiness",
+   "paths": {
+    "ar": "/2027/01/gulf-post-quantum-cryptography-readiness.html",
+    "en": "/2027/01/gulf-post-quantum-cryptography-readiness.html",
+    "es": "/2027/01/gulf-post-quantum-cryptography-readiness.html",
+    "de": "/2027/01/gulf-post-quantum-cryptography-readiness.html",
+    "fr": "/2027/01/gulf-post-quantum-cryptography-readiness.html",
+    "ru": "/2027/01/gulf-post-quantum-cryptography-readiness.html",
+    "pt": "/2027/01/gulf-post-quantum-cryptography-readiness.html"
+   }
   }
  ],
  "served": {
@@ -1006,7 +1018,8 @@
    "/2027/01/hong-kong-adventist-hospital-breach-ehealth-suspension.html": "",
    "/2027/01/saudi-sdaia-30-working-days-data-rights-requests.html": "",
    "/2027/01/australia-retail-breaches-smiggle-peter-alexander-mycar.html": "",
-   "/2027/01/hong-kong-police-recruit-app-accounts-accessed.html": ""
+   "/2027/01/hong-kong-police-recruit-app-accounts-accessed.html": "",
+   "/2027/01/gulf-post-quantum-cryptography-readiness.html": ""
   },
   "de": {
    "/2026/11/flight-centre-passdaten-externes-system.html": "2026-11-26",
@@ -1310,7 +1323,8 @@
    "/2027/01/hong-kong-adventist-hospital-breach-ehealth-suspension.html": "",
    "/2027/01/saudi-sdaia-30-working-days-data-rights-requests.html": "",
    "/2027/01/australia-retail-breaches-smiggle-peter-alexander-mycar.html": "",
-   "/2027/01/hong-kong-police-recruit-app-accounts-accessed.html": ""
+   "/2027/01/hong-kong-police-recruit-app-accounts-accessed.html": "",
+   "/2027/01/gulf-post-quantum-cryptography-readiness.html": ""
   },
   "en": {
    "/2026/11/flight-centre-passport-data-third-party.html": "2026-11-26",
@@ -1670,7 +1684,8 @@
    "/2027/01/hong-kong-adventist-hospital-breach-ehealth-suspension.html": "",
    "/2027/01/saudi-sdaia-30-working-days-data-rights-requests.html": "",
    "/2027/01/australia-retail-breaches-smiggle-peter-alexander-mycar.html": "",
-   "/2027/01/hong-kong-police-recruit-app-accounts-accessed.html": ""
+   "/2027/01/hong-kong-police-recruit-app-accounts-accessed.html": "",
+   "/2027/01/gulf-post-quantum-cryptography-readiness.html": ""
   },
   "es": {
    "/2026/11/flight-centre-pasaportes-sistema-externo.html": "2026-11-26",
@@ -1975,7 +1990,8 @@
    "/2027/01/hong-kong-adventist-hospital-breach-ehealth-suspension.html": "",
    "/2027/01/saudi-sdaia-30-working-days-data-rights-requests.html": "",
    "/2027/01/australia-retail-breaches-smiggle-peter-alexander-mycar.html": "",
-   "/2027/01/hong-kong-police-recruit-app-accounts-accessed.html": ""
+   "/2027/01/hong-kong-police-recruit-app-accounts-accessed.html": "",
+   "/2027/01/gulf-post-quantum-cryptography-readiness.html": ""
   },
   "fr": {
    "/2026/11/flight-centre-passeports-systeme-tiers.html": "2026-11-26",
@@ -2280,7 +2296,8 @@
    "/2027/01/hong-kong-adventist-hospital-breach-ehealth-suspension.html": "",
    "/2027/01/saudi-sdaia-30-working-days-data-rights-requests.html": "",
    "/2027/01/australia-retail-breaches-smiggle-peter-alexander-mycar.html": "",
-   "/2027/01/hong-kong-police-recruit-app-accounts-accessed.html": ""
+   "/2027/01/hong-kong-police-recruit-app-accounts-accessed.html": "",
+   "/2027/01/gulf-post-quantum-cryptography-readiness.html": ""
   },
   "pt": {
    "/2026/11/flight-centre-passaportes-sistema-externo.html": "2026-11-26",
@@ -2586,7 +2603,8 @@
    "/2027/01/hong-kong-adventist-hospital-breach-ehealth-suspension.html": "",
    "/2027/01/saudi-sdaia-30-working-days-data-rights-requests.html": "",
    "/2027/01/australia-retail-breaches-smiggle-peter-alexander-mycar.html": "",
-   "/2027/01/hong-kong-police-recruit-app-accounts-accessed.html": ""
+   "/2027/01/hong-kong-police-recruit-app-accounts-accessed.html": "",
+   "/2027/01/gulf-post-quantum-cryptography-readiness.html": ""
   },
   "ru": {
    "/2026/11/flight-centre-pasporta-tretya-sistema.html": "2026-11-26",
@@ -2894,7 +2912,8 @@
    "/2027/01/hong-kong-adventist-hospital-breach-ehealth-suspension.html": "",
    "/2027/01/saudi-sdaia-30-working-days-data-rights-requests.html": "",
    "/2027/01/australia-retail-breaches-smiggle-peter-alexander-mycar.html": "",
-   "/2027/01/hong-kong-police-recruit-app-accounts-accessed.html": ""
+   "/2027/01/hong-kong-police-recruit-app-accounts-accessed.html": "",
+   "/2027/01/gulf-post-quantum-cryptography-readiness.html": ""
   }
  },
  "sites": {
