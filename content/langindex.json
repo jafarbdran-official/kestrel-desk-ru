@@ -456,6 +456,18 @@
     "ru": "/2027/01/foxit-admin-console-cross-tenant-entra-secrets.html",
     "pt": "/2027/01/foxit-admin-console-cross-tenant-entra-secrets.html"
    }
+  },
+  {
+   "key": "saudi-cst-ai-cyber-risk-whitepaper-telecom",
+   "paths": {
+    "ar": "/2027/01/saudi-cst-ai-cyber-risk-whitepaper-telecom.html",
+    "en": "/2027/01/saudi-cst-ai-cyber-risk-whitepaper-telecom.html",
+    "es": "/2027/01/saudi-cst-ai-cyber-risk-whitepaper-telecom.html",
+    "de": "/2027/01/saudi-cst-ai-cyber-risk-whitepaper-telecom.html",
+    "fr": "/2027/01/saudi-cst-ai-cyber-risk-whitepaper-telecom.html",
+    "ru": "/2027/01/saudi-cst-ai-cyber-risk-whitepaper-telecom.html",
+    "pt": "/2027/01/saudi-cst-ai-cyber-risk-whitepaper-telecom.html"
+   }
   }
  ],
  "served": {
@@ -928,7 +940,8 @@
    "/2027/01/telekom-payments-greece-unauthorised-transactions.html": "",
    "/2027/01/kfc-korea-hy-payroll-groupware-breach.html": "",
    "/2027/01/singapore-nhg-health-crm-breach-1-1-million.html": "",
-   "/2027/01/foxit-admin-console-cross-tenant-entra-secrets.html": ""
+   "/2027/01/foxit-admin-console-cross-tenant-entra-secrets.html": "",
+   "/2027/01/saudi-cst-ai-cyber-risk-whitepaper-telecom.html": ""
   },
   "de": {
    "/2026/11/flight-centre-passdaten-externes-system.html": "2026-11-26",
@@ -1226,7 +1239,8 @@
    "/2027/01/telekom-payments-greece-unauthorised-transactions.html": "",
    "/2027/01/kfc-korea-hy-payroll-groupware-breach.html": "",
    "/2027/01/singapore-nhg-health-crm-breach-1-1-million.html": "",
-   "/2027/01/foxit-admin-console-cross-tenant-entra-secrets.html": ""
+   "/2027/01/foxit-admin-console-cross-tenant-entra-secrets.html": "",
+   "/2027/01/saudi-cst-ai-cyber-risk-whitepaper-telecom.html": ""
   },
   "en": {
    "/2026/11/flight-centre-passport-data-third-party.html": "2026-11-26",
@@ -1580,7 +1594,8 @@
    "/2027/01/telekom-payments-greece-unauthorised-transactions.html": "",
    "/2027/01/kfc-korea-hy-payroll-groupware-breach.html": "",
    "/2027/01/singapore-nhg-health-crm-breach-1-1-million.html": "",
-   "/2027/01/foxit-admin-console-cross-tenant-entra-secrets.html": ""
+   "/2027/01/foxit-admin-console-cross-tenant-entra-secrets.html": "",
+   "/2027/01/saudi-cst-ai-cyber-risk-whitepaper-telecom.html": ""
   },
   "es": {
    "/2026/11/flight-centre-pasaportes-sistema-externo.html": "2026-11-26",
@@ -1879,7 +1894,8 @@
    "/2027/01/telekom-payments-greece-unauthorised-transactions.html": "",
    "/2027/01/kfc-korea-hy-payroll-groupware-breach.html": "",
    "/2027/01/singapore-nhg-health-crm-breach-1-1-million.html": "",
-   "/2027/01/foxit-admin-console-cross-tenant-entra-secrets.html": ""
+   "/2027/01/foxit-admin-console-cross-tenant-entra-secrets.html": "",
+   "/2027/01/saudi-cst-ai-cyber-risk-whitepaper-telecom.html": ""
   },
   "fr": {
    "/2026/11/flight-centre-passeports-systeme-tiers.html": "2026-11-26",
@@ -2178,7 +2194,8 @@
    "/2027/01/telekom-payments-greece-unauthorised-transactions.html": "",
    "/2027/01/kfc-korea-hy-payroll-groupware-breach.html": "",
    "/2027/01/singapore-nhg-health-crm-breach-1-1-million.html": "",
-   "/2027/01/foxit-admin-console-cross-tenant-entra-secrets.html": ""
+   "/2027/01/foxit-admin-console-cross-tenant-entra-secrets.html": "",
+   "/2027/01/saudi-cst-ai-cyber-risk-whitepaper-telecom.html": ""
   },
   "pt": {
    "/2026/11/flight-centre-passaportes-sistema-externo.html": "2026-11-26",
@@ -2478,7 +2495,8 @@
    "/2027/01/telekom-payments-greece-unauthorised-transactions.html": "",
    "/2027/01/kfc-korea-hy-payroll-groupware-breach.html": "",
    "/2027/01/singapore-nhg-health-crm-breach-1-1-million.html": "",
-   "/2027/01/foxit-admin-console-cross-tenant-entra-secrets.html": ""
+   "/2027/01/foxit-admin-console-cross-tenant-entra-secrets.html": "",
+   "/2027/01/saudi-cst-ai-cyber-risk-whitepaper-telecom.html": ""
   },
   "ru": {
    "/2026/11/flight-centre-pasporta-tretya-sistema.html": "2026-11-26",
@@ -2780,7 +2798,8 @@
    "/2027/01/telekom-payments-greece-unauthorised-transactions.html": "",
    "/2027/01/kfc-korea-hy-payroll-groupware-breach.html": "",
    "/2027/01/singapore-nhg-health-crm-breach-1-1-million.html": "",
-   "/2027/01/foxit-admin-console-cross-tenant-entra-secrets.html": ""
+   "/2027/01/foxit-admin-console-cross-tenant-entra-secrets.html": "",
+   "/2027/01/saudi-cst-ai-cyber-risk-whitepaper-telecom.html": ""
   }
  },
  "sites": {
