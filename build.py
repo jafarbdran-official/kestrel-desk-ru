@@ -162,6 +162,22 @@ def alternates(path, date=None):
 
 
 
+
+def art_sections(a):
+    """Every section an article belongs to: its own category plus any extra sections."""
+    out = []
+    cat = a.get("category") or ""
+    if cat:
+        out.append(cat)
+    extra = a.get("sections") or []
+    if isinstance(extra, str):
+        extra = [extra]
+    for s in extra:
+        if s and s not in out:
+            out.append(s)
+    return out
+
+
 def section_url(cat):
     s = SECTIONS.get(cat)
     return "/sections/%s.html" % (s[0] if s else "misc")
@@ -371,7 +387,7 @@ def footer():
        datetime.date.today().year, esc(SITE["name"]), esc(T["rights"]), legal_links())
 
 
-def card(a, big=False):
+def card(a, big=False, label=None):
     return """<article class="card%s">
   <a class="card-link" href="%s">
     <div class="thumb"><img src="%s" alt="" loading="lazy" width="640" height="360"></div>
@@ -383,7 +399,7 @@ def card(a, big=False):
     </div>
   </a>
 </article>
-""" % (" card-lg" if big else "", article_path(a), esc(a.get("cover", "")), esc(a.get("category", "")),
+""" % (" card-lg" if big else "", article_path(a), esc(a.get("cover", "")), esc(label or a.get("category", "")),
        esc(a.get("title", "")), esc(a.get("summary", "")), esc(SITE["author"]), esc(a["date"]), esc(fmt_date(a["date"])))
 
 
@@ -415,7 +431,8 @@ def homepage(arts):
     lead, top, latest = arts[0], arts[1:4], arts[4:12]
     by_sec = {}
     for a in arts:
-        by_sec.setdefault(a["category"], []).append(a)
+        for _sec in art_sections(a):
+            by_sec.setdefault(_sec, []).append(a)
     top_html = "".join(card(a) for a in top)
     latest_html = "".join(
         """<li class="row">
@@ -431,7 +448,7 @@ def homepage(arts):
         blocks.append("""<section class="sec-block">
   <div class="sec-head"><h2>%s</h2><a class="more" href="%s">%s %s</a></div>
   <div class="grid-3">%s</div>
-</section>""" % (esc(cat), section_url(cat), esc(T["all"]), esc(cat), "".join(card(a) for a in items[:3])))
+</section>""" % (esc(cat), section_url(cat), esc(T["all"]), esc(cat), "".join(card(a, label=cat) for a in items[:3])))
     body = """<main class="wrap">
   <section class="lead-wrap">%s</section>
   <section class="sec-block"><div class="sec-head"><h2>%s</h2></div><div class="grid-3">%s</div></section>
@@ -510,7 +527,7 @@ def section_page(cat, items, arts):
     slug, desc = SECTIONS[cat]
     path = "/sections/%s.html" % slug
     canon = ORIGIN + path
-    grid = "".join(card(a) for a in items) or '<p class="empty">%s</p>' % esc(T["empty"])
+    grid = "".join(card(a, label=cat) for a in items) or '<p class="empty">%s</p>' % esc(T["empty"])
     body = """<main class="wrap">
   <header class="sec-hero"><h1>%s</h1><p>%s</p><span class="count">%d %s</span></header>
   <div class="grid-3">%s</div>
@@ -718,7 +735,7 @@ def sitemap(arts, pages):
             continue
         urls.append((ORIGIN + article_path(a), a["date"]))
     for cat in SECTIONS:
-        if any(a["category"] == cat for a in arts):
+        if cat in NAV or any(cat in art_sections(a) for a in arts):
             urls.append((ORIGIN + "/sections/%s.html" % SECTIONS[cat][0], None))
     for p in pages:
         urls.append((ORIGIN + "/p/%s.html" % (p.get("slug") or p["_file"][:-3]), None))
@@ -884,8 +901,8 @@ def main():
         write(article_path(a), article_page(a, arts))
     # every category an article uses gets its own page, even when it has no nav pill
     for cat in SECTIONS:
-        items = [a for a in arts if a["category"] == cat]
-        if items:
+        items = [a for a in arts if cat in art_sections(a)]
+        if items or cat in NAV:
             write(section_url(cat), section_page(cat, items, arts))
     for p in pages:
         write("/p/%s.html" % p["slug"], static_page(p, arts))
