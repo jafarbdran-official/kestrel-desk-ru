@@ -929,6 +929,27 @@ def main():
             write(old, redirect_page(old, new))
     write("/sitemap.xml", sitemap(arts, pages))
     write("/news-sitemap.xml", news_sitemap(arts))
+
+    # IndexNow: tell search engines about the newest articles
+    try:
+        _key = ""
+        for _f in os.listdir(ROOT):
+            if re.fullmatch(r"[0-9a-f]{32}\.txt", _f):
+                _key = open(os.path.join(ROOT, _f), encoding="utf-8").read().strip()
+        _urls = re.findall(r"<loc>([^<]+)</loc>", news_sitemap(arts))
+        if _key and _urls:
+            _host = SITE["origin"].split("//")[-1].strip("/")
+            _payload = json.dumps({"host": _host, "key": _key,
+                                   "keyLocation": SITE["origin"].rstrip("/") + "/" + _key + ".txt",
+                                   "urlList": _urls[:10000]}).encode()
+            _req = urllib.request.Request("https://api.indexnow.org/indexnow", data=_payload,
+                                          headers={"Content-Type": "application/json; charset=utf-8"},
+                                          method="POST")
+            with urllib.request.urlopen(_req, timeout=20) as _r:
+                print("indexnow: %s -> %s (%d urls)" % (_host, _r.status, len(_urls)))
+    except Exception as _e:
+        print("indexnow skipped: %s" % _e)
+
     write("/author/jafar.html", author_page(pages, arts))
     write("/robots.txt", robots())
     write("/5338d8a1c30740a5be4e6a99a8723d2c.txt", "5338d8a1c30740a5be4e6a99a8723d2c")
