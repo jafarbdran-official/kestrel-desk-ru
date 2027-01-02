@@ -2,6 +2,7 @@
 title: "НПЗ Orlen работают, а платежи спотыкаются: как системы энергогиганта строили, чтобы работать островом"
 date: "2026-12-17"
 category: "Технологии"
+sections: ["Кибервойна"]
 slug: "npz-orlen-rabotayut-a-platezhi-spotykayutsya-kak"
 summary: "Обновление от 20 декабря 2026 года: министр цифровизации Польши Кшиштоф Гаўковский 18 декабря подтвердил, что атака на Orlen была вымогательской и что государственные спецслужбы помогают компании, сообщили газета The Record и сайт Heise."
 cover: "/assets/covers/npz-orlen-rabotayut-a-platezhi-spotykayutsya-kak.webp"
