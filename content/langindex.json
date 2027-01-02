@@ -696,6 +696,18 @@
     "ru": "/2027/01/37signals-billing-key-public-code-75868-accounts.html",
     "pt": "/2027/01/37signals-billing-key-public-code-75868-accounts.html"
    }
+  },
+  {
+   "key": "saudi-sdaia-30-day-data-rights-request-deadline",
+   "paths": {
+    "ar": "/2027/01/saudi-sdaia-30-day-data-rights-request-deadline.html",
+    "en": "/2027/01/saudi-sdaia-30-day-data-rights-request-deadline.html",
+    "es": "/2027/01/saudi-sdaia-30-day-data-rights-request-deadline.html",
+    "de": "/2027/01/saudi-sdaia-30-day-data-rights-request-deadline.html",
+    "fr": "/2027/01/saudi-sdaia-30-day-data-rights-request-deadline.html",
+    "ru": "/2027/01/saudi-sdaia-30-day-data-rights-request-deadline.html",
+    "pt": "/2027/01/saudi-sdaia-30-day-data-rights-request-deadline.html"
+   }
   }
  ],
  "served": {
@@ -1188,7 +1200,8 @@
    "/2027/01/iran-war-iraq-syria-lebanon-telecom-power-internet.html": "",
    "/2027/01/gulf-internet-outage-submarine-cables-preparedness.html": "",
    "/2027/01/thingsboard-cloud-us-region-device-credentials-breach.html": "",
-   "/2027/01/37signals-billing-key-public-code-75868-accounts.html": ""
+   "/2027/01/37signals-billing-key-public-code-75868-accounts.html": "",
+   "/2027/01/saudi-sdaia-30-day-data-rights-request-deadline.html": ""
   },
   "de": {
    "/2026/11/flight-centre-passdaten-externes-system.html": "2026-11-26",
@@ -1506,7 +1519,8 @@
    "/2027/01/iran-war-iraq-syria-lebanon-telecom-power-internet.html": "",
    "/2027/01/gulf-internet-outage-submarine-cables-preparedness.html": "",
    "/2027/01/thingsboard-cloud-us-region-device-credentials-breach.html": "",
-   "/2027/01/37signals-billing-key-public-code-75868-accounts.html": ""
+   "/2027/01/37signals-billing-key-public-code-75868-accounts.html": "",
+   "/2027/01/saudi-sdaia-30-day-data-rights-request-deadline.html": ""
   },
   "en": {
    "/2026/11/flight-centre-passport-data-third-party.html": "2026-11-26",
@@ -1880,7 +1894,8 @@
    "/2027/01/iran-war-iraq-syria-lebanon-telecom-power-internet.html": "",
    "/2027/01/gulf-internet-outage-submarine-cables-preparedness.html": "",
    "/2027/01/thingsboard-cloud-us-region-device-credentials-breach.html": "",
-   "/2027/01/37signals-billing-key-public-code-75868-accounts.html": ""
+   "/2027/01/37signals-billing-key-public-code-75868-accounts.html": "",
+   "/2027/01/saudi-sdaia-30-day-data-rights-request-deadline.html": ""
   },
   "es": {
    "/2026/11/flight-centre-pasaportes-sistema-externo.html": "2026-11-26",
@@ -2199,7 +2214,8 @@
    "/2027/01/iran-war-iraq-syria-lebanon-telecom-power-internet.html": "",
    "/2027/01/gulf-internet-outage-submarine-cables-preparedness.html": "",
    "/2027/01/thingsboard-cloud-us-region-device-credentials-breach.html": "",
-   "/2027/01/37signals-billing-key-public-code-75868-accounts.html": ""
+   "/2027/01/37signals-billing-key-public-code-75868-accounts.html": "",
+   "/2027/01/saudi-sdaia-30-day-data-rights-request-deadline.html": ""
   },
   "fr": {
    "/2026/11/flight-centre-passeports-systeme-tiers.html": "2026-11-26",
@@ -2518,7 +2534,8 @@
    "/2027/01/iran-war-iraq-syria-lebanon-telecom-power-internet.html": "",
    "/2027/01/gulf-internet-outage-submarine-cables-preparedness.html": "",
    "/2027/01/thingsboard-cloud-us-region-device-credentials-breach.html": "",
-   "/2027/01/37signals-billing-key-public-code-75868-accounts.html": ""
+   "/2027/01/37signals-billing-key-public-code-75868-accounts.html": "",
+   "/2027/01/saudi-sdaia-30-day-data-rights-request-deadline.html": ""
   },
   "pt": {
    "/2026/11/flight-centre-passaportes-sistema-externo.html": "2026-11-26",
@@ -2838,7 +2855,8 @@
    "/2027/01/iran-war-iraq-syria-lebanon-telecom-power-internet.html": "",
    "/2027/01/gulf-internet-outage-submarine-cables-preparedness.html": "",
    "/2027/01/thingsboard-cloud-us-region-device-credentials-breach.html": "",
-   "/2027/01/37signals-billing-key-public-code-75868-accounts.html": ""
+   "/2027/01/37signals-billing-key-public-code-75868-accounts.html": "",
+   "/2027/01/saudi-sdaia-30-day-data-rights-request-deadline.html": ""
   },
   "ru": {
    "/2026/11/flight-centre-pasporta-tretya-sistema.html": "2026-11-26",
@@ -3160,7 +3178,8 @@
    "/2027/01/iran-war-iraq-syria-lebanon-telecom-power-internet.html": "",
    "/2027/01/gulf-internet-outage-submarine-cables-preparedness.html": "",
    "/2027/01/thingsboard-cloud-us-region-device-credentials-breach.html": "",
-   "/2027/01/37signals-billing-key-public-code-75868-accounts.html": ""
+   "/2027/01/37signals-billing-key-public-code-75868-accounts.html": "",
+   "/2027/01/saudi-sdaia-30-day-data-rights-request-deadline.html": ""
   }
  },
  "sites": {
