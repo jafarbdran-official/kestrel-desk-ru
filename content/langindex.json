@@ -600,6 +600,18 @@
     "ru": "/2027/01/lithuania-viisp-egov-gateway-2-9-million-breach.html",
     "pt": "/2027/01/lithuania-viisp-egov-gateway-2-9-million-breach.html"
    }
+  },
+  {
+   "key": "wetu-travel-itineraries-breach-400000-traveller-records",
+   "paths": {
+    "ar": "/2027/01/wetu-travel-itineraries-breach-400000-traveller-records.html",
+    "en": "/2027/01/wetu-travel-itineraries-breach-400000-traveller-records.html",
+    "es": "/2027/01/wetu-travel-itineraries-breach-400000-traveller-records.html",
+    "de": "/2027/01/wetu-travel-itineraries-breach-400000-traveller-records.html",
+    "fr": "/2027/01/wetu-travel-itineraries-breach-400000-traveller-records.html",
+    "ru": "/2027/01/wetu-travel-itineraries-breach-400000-traveller-records.html",
+    "pt": "/2027/01/wetu-travel-itineraries-breach-400000-traveller-records.html"
+   }
   }
  ],
  "served": {
@@ -1084,7 +1096,8 @@
    "/2027/01/egypt-youm7-site-defacement-fake-army-statement.html": "",
    "/2027/01/italy-tuscany-health-cyberattack-e-prescriptions-ransom.html": "",
    "/2027/01/chaabi-bank-netherlands-morocco-diaspora-breach.html": "",
-   "/2027/01/lithuania-viisp-egov-gateway-2-9-million-breach.html": ""
+   "/2027/01/lithuania-viisp-egov-gateway-2-9-million-breach.html": "",
+   "/2027/01/wetu-travel-itineraries-breach-400000-traveller-records.html": ""
   },
   "de": {
    "/2026/11/flight-centre-passdaten-externes-system.html": "2026-11-26",
@@ -1394,7 +1407,8 @@
    "/2027/01/egypt-youm7-site-defacement-fake-army-statement.html": "",
    "/2027/01/italy-tuscany-health-cyberattack-e-prescriptions-ransom.html": "",
    "/2027/01/chaabi-bank-netherlands-morocco-diaspora-breach.html": "",
-   "/2027/01/lithuania-viisp-egov-gateway-2-9-million-breach.html": ""
+   "/2027/01/lithuania-viisp-egov-gateway-2-9-million-breach.html": "",
+   "/2027/01/wetu-travel-itineraries-breach-400000-traveller-records.html": ""
   },
   "en": {
    "/2026/11/flight-centre-passport-data-third-party.html": "2026-11-26",
@@ -1760,7 +1774,8 @@
    "/2027/01/egypt-youm7-site-defacement-fake-army-statement.html": "",
    "/2027/01/italy-tuscany-health-cyberattack-e-prescriptions-ransom.html": "",
    "/2027/01/chaabi-bank-netherlands-morocco-diaspora-breach.html": "",
-   "/2027/01/lithuania-viisp-egov-gateway-2-9-million-breach.html": ""
+   "/2027/01/lithuania-viisp-egov-gateway-2-9-million-breach.html": "",
+   "/2027/01/wetu-travel-itineraries-breach-400000-traveller-records.html": ""
   },
   "es": {
    "/2026/11/flight-centre-pasaportes-sistema-externo.html": "2026-11-26",
@@ -2071,7 +2086,8 @@
    "/2027/01/egypt-youm7-site-defacement-fake-army-statement.html": "",
    "/2027/01/italy-tuscany-health-cyberattack-e-prescriptions-ransom.html": "",
    "/2027/01/chaabi-bank-netherlands-morocco-diaspora-breach.html": "",
-   "/2027/01/lithuania-viisp-egov-gateway-2-9-million-breach.html": ""
+   "/2027/01/lithuania-viisp-egov-gateway-2-9-million-breach.html": "",
+   "/2027/01/wetu-travel-itineraries-breach-400000-traveller-records.html": ""
   },
   "fr": {
    "/2026/11/flight-centre-passeports-systeme-tiers.html": "2026-11-26",
@@ -2382,7 +2398,8 @@
    "/2027/01/egypt-youm7-site-defacement-fake-army-statement.html": "",
    "/2027/01/italy-tuscany-health-cyberattack-e-prescriptions-ransom.html": "",
    "/2027/01/chaabi-bank-netherlands-morocco-diaspora-breach.html": "",
-   "/2027/01/lithuania-viisp-egov-gateway-2-9-million-breach.html": ""
+   "/2027/01/lithuania-viisp-egov-gateway-2-9-million-breach.html": "",
+   "/2027/01/wetu-travel-itineraries-breach-400000-traveller-records.html": ""
   },
   "pt": {
    "/2026/11/flight-centre-passaportes-sistema-externo.html": "2026-11-26",
@@ -2694,7 +2711,8 @@
    "/2027/01/egypt-youm7-site-defacement-fake-army-statement.html": "",
    "/2027/01/italy-tuscany-health-cyberattack-e-prescriptions-ransom.html": "",
    "/2027/01/chaabi-bank-netherlands-morocco-diaspora-breach.html": "",
-   "/2027/01/lithuania-viisp-egov-gateway-2-9-million-breach.html": ""
+   "/2027/01/lithuania-viisp-egov-gateway-2-9-million-breach.html": "",
+   "/2027/01/wetu-travel-itineraries-breach-400000-traveller-records.html": ""
   },
   "ru": {
    "/2026/11/flight-centre-pasporta-tretya-sistema.html": "2026-11-26",
@@ -3008,7 +3026,8 @@
    "/2027/01/egypt-youm7-site-defacement-fake-army-statement.html": "",
    "/2027/01/italy-tuscany-health-cyberattack-e-prescriptions-ransom.html": "",
    "/2027/01/chaabi-bank-netherlands-morocco-diaspora-breach.html": "",
-   "/2027/01/lithuania-viisp-egov-gateway-2-9-million-breach.html": ""
+   "/2027/01/lithuania-viisp-egov-gateway-2-9-million-breach.html": "",
+   "/2027/01/wetu-travel-itineraries-breach-400000-traveller-records.html": ""
   }
  },
  "sites": {
