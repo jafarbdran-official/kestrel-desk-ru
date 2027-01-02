@@ -947,7 +947,7 @@ def main():
         shutil.copytree(adm, os.path.join(OUT, "admin"))
     # IndexNow ownership key (served at /<key>.txt and /keyfile)
     for _f in os.listdir(ROOT):
-        if _f == "keyfile" or re.fullmatch(r"[0-9a-f]{32}\.txt", _f):
+        if _f == "keyfile" or re.fullmatch(r"[0-9a-f]{32}\.txt", _f) or re.fullmatch(r"yandex_[0-9a-f]+\.html", _f):
             shutil.copy2(os.path.join(ROOT, _f), os.path.join(OUT, _f))
     open(os.path.join(OUT, ".nojekyll"), "w").close()
     if BASE:
